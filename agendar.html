@@ -64,7 +64,7 @@
 <body>
 <header>
   <a class="logo" href="./">Casa Farofa</a>
-  <nav><a href="./">Início</a><a href="agendar.html" class="at">Pedir espaço</a><a href="sistema.html">Área dxs Produtores</a><a href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">Sobre a Casa</a></nav>
+  <nav><a href="./">Início</a><a href="agendar.html" class="at">Pedir espaço</a><a href="sistema.html">Entrar</a><a href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">Sobre a Casa</a></nav>
 </header>
 <main id="app">
 
@@ -99,7 +99,7 @@
     <button type="button" id="q-produtor" onclick="quem('produtor')">Produtor(a) da Corpo Rastreado<small>área da equipe · pede login</small></button>
     <button type="button" id="q-externo" onclick="quem('externo')">Não sou da Corpo Rastreado<small>mas quero usar um espaço na Casa Farofa</small></button>
   </div>
-  <div id="restrito" class="aviso oculto"><b>Área da equipe da Corpo Rastreado.</b> Para pedir espaço como produtor(a), entre antes na Área dxs Produtores com o seu link pessoal.<br><br><a class="pri" style="display:inline-block;width:auto;text-decoration:none" href="sistema.html">Ir para a Área dxs Produtores</a></div>
+  <div id="restrito" class="aviso oculto"><b>Área da equipe da Corpo Rastreado.</b> Para pedir espaço como produtor(a), entre antes com o seu link pessoal.<br><br><a class="pri" style="display:inline-block;width:auto;text-decoration:none" href="sistema.html">Entrar</a></div>
   <div>
   </div>
 
@@ -226,7 +226,7 @@ function chamar(acao, d) {
 function quem(t) {
   mostrar('restrito', false);
   if (t !== 'produtor') { quemOk(t); return; }
-  var tk = ''; try { tk = localStorage.getItem('cf_token') || ''; } catch (e) {}
+  var tk = ''; try { tk = sessionStorage.getItem('cf_token') || ''; if (Date.now() > Number(sessionStorage.getItem('cf_exp') || 0)) tk = ''; } catch (e) {}
   if (!tk) { restrito(); return; }
   chamar('pub_eu', { t: tk }).then(function () { TOKEN = tk; quemOk('produtor'); }).catch(function () { restrito(); });
 }
