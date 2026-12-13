@@ -15,7 +15,7 @@
 html, body { margin: 0; height: 100%; }
 body { background: #bfe6ff; font-family: Outfit, Arial, sans-serif; height: 100vh; height: 100dvh; overflow: hidden; }
 #cena { display: block; width: 100%; height: 100%; }
-.entrar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; padding: 14px 48px; font-size: 20px; font-weight: 700; color: #000; background: #f6fc06; border: 2px solid #000; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+.entrar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.2; padding: 10px 40px; font-size: 20px; font-weight: 700; color: #000; background: #f6fc06; border: 2px solid #000; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
 .entrar:hover, .entrar:focus-visible { background: #30bdff; }
 .r{fill:none;stroke:#B07D4F;stroke-width:3;stroke-linecap:round}
 .s{fill:none;stroke:#4E9A5B;stroke-width:3;stroke-linecap:round}
@@ -42,7 +42,7 @@ body { background: #bfe6ff; font-family: Outfit, Arial, sans-serif; height: 100v
 <rect x="84" y="537" width="212" height="30" rx="15" fill="#fffbd1" stroke="#8A5A32" stroke-width="1.5"/><text x="190" y="558" text-anchor="middle" font-size="18" font-weight="700" textLength="184" lengthAdjust="spacingAndGlyphs" fill="#222">CORPO RASTREADO</text>
 <path d="M30 93L190 16L350 93" fill="none" stroke="#B5523B" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
 <g id="telhas"></g>
-<text class="th" x="190" y="72" text-anchor="middle">Casa Farofa</text>
+<rect x="127" y="56" width="126" height="28" rx="8" fill="#fffbd1" stroke="#8A5A32" stroke-width="1.5"/><text class="th" x="190" y="76" text-anchor="middle">Casa Farofa</text>
 <g id="pend"></g>
 <g transform="translate(0 90)">
 <g id="vine">
@@ -63,7 +63,7 @@ body { background: #bfe6ff; font-family: Outfit, Arial, sans-serif; height: 100v
 </g>
 <g id="visita"></g>
 </svg>
-<a class="entrar" href="inicio.html" onclick="try { sessionStorage.setItem('cf_abertura', '1') } catch (e) {}">Entrar no site</a>
+<a class="entrar" href="inicio.html" onclick="try { sessionStorage.setItem('cf_abertura', '1') } catch (e) {}">Vem amiga!<br>Pode entrar aqui</a>
 <script>
 const NS='http://www.w3.org/2000/svg';
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
