@@ -11,11 +11,12 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; }
-  .faixa-img { background: #f6fc06 url('https://static.wixstatic.com/media/4c8748_8257f3c2578f412a8b171e9c79a2cb20~mv2.jpg') center / cover; padding: 40px 16px; }
+  html body.home { background: #f6fc06 url('https://static.wixstatic.com/media/4c8748_8257f3c2578f412a8b171e9c79a2cb20~mv2.jpg') center top / 720px auto repeat !important; }
+  .faixa-img { padding: 40px 16px 8px; }
   .caixa { background: #f6fc06; max-width: 760px; margin: 0 auto; padding: 28px 24px; text-align: center; }
   .caixa h1 { font-size: 26px; margin: 0 0 14px; line-height: 1.2; text-transform: none; font-weight: 500; }
   .caixa p { margin: 0 0 12px; font-size: 17px; }
-  main { max-width: 1000px; margin: 0 auto; padding: 28px 16px 60px; }
+  main { max-width: 1000px; margin: 24px auto 0; padding: 24px 16px 40px; background: #fff; border: 2px solid #000; }
   .cartoes { display: grid; grid-template-columns: 1fr; gap: 14px; }
   .cartao { display: block; background: #fff; border: 1px solid #cfcfcf; padding: 18px; color: inherit; text-decoration: none; }
   .cartao b { display: block; font-family: 'Barlow Condensed', Arial Narrow, Arial, sans-serif; font-size: 22px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
@@ -24,7 +25,8 @@
   .cartao:hover { border-color: #000; background: #000; color: #f6fc06; }
   h2 { margin: 34px 0 10px; font-size: 22px; }
   .dados { display: grid; grid-template-columns: 1fr; gap: 14px; font-size: 16px; }
-  footer { text-align: center; color: #555; font-size: 14px; padding: 20px 16px 40px; }
+  footer { text-align: center; color: #000; font-size: 14px; padding: 16px; margin: 24px auto 40px; max-width: 1000px; background: #fff; border: 2px solid #000; }
+  @media (max-width: 1040px) { main, footer { margin-left: 12px; margin-right: 12px; } }
   @media (min-width: 700px) {
     .cartoes { grid-template-columns: 1fr 1fr 1fr; }
     .dados { grid-template-columns: 1fr 1fr 1fr; }
@@ -35,7 +37,7 @@
 </style>
 <link rel="stylesheet" href="tema.css">
 </head>
-<body>
+<body class="home">
 <header>
   <a class="logo" href="./">Casa Farofa</a>
   <nav><a href="./" class="at">Início</a><a href="agendar.html">Pedir espaço</a><a href="sistema.html">Entrar</a><a href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">Sobre a Casa</a></nav>
