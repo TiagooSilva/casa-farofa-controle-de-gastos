@@ -96,3 +96,26 @@ header nav a{font-size:19px !important;padding:8px 0 !important}
 .pri:hover,.sec:hover,.voltar-site:hover,.cartao:hover,.cartao.dest:hover,button.pri:hover,a.pri:hover{background:#30bdff !important;color:#000 !important;border-color:#000 !important}
 .quem button:hover,.esp:hover{background:#e3f5ff !important;color:#000 !important}
 .quem button.on:hover,.esp.on:hover{background:#f6fc06 !important}
+
+/* ===== Amarelo bem claro no lugar do branco ===== */
+:root{--claro:#fffbd1}
+header,.card,.cartao,.cartao:not(.dest),.lado>*,footer,.blocoBranco,.esp,.quem button,.opcoes label,.sec,.cal .dia,.voltar-site+.sair,.sair{background:var(--claro) !important}
+.cartao.dest,.quem button.on,.esp.on,.cal .livre{background:#f6fc06 !important}
+.cal .cheio{background:#f3b4ae !important}
+.cal .sel{background:#30bdff !important}
+input,select,textarea{background-color:#fffef2 !important}
+
+/* ===== Área dxs Produtores: todas as telas internas ficam dentro de um bloco ===== */
+body.produtores main{background:var(--claro) !important;border:2px solid #000 !important;border-radius:28px !important;box-shadow:0 10px 28px rgba(0,0,0,.30),0 3px 8px rgba(0,0,0,.22) !important;padding:20px !important;margin:16px auto !important;width:calc(100% - 24px);box-sizing:border-box}
+body.produtores main:has(.blocoAmarelo){background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+
+/* ===== Cantos arredondados em blocos e botões ===== */
+.card,.cartao,.caixa,.aviso,.lado>*,footer,.faixa,.blocoAmarelo,.blocoBranco,.titulo,.esp,.quem button,table{border-radius:26px !important}
+.opcoes label,.erro,.ok,.faixa-img .caixa .aviso{border-radius:18px !important}
+input,select,textarea,.cal .dia{border-radius:16px !important}
+button,.pri,.sec,.voltar-site,.sair,.menu button,.menu a,a.pri{border-radius:999px !important}
+.esp,.quem button,.cal .dia{border-radius:22px !important}
+.cal .dia{border-radius:16px !important}
+.menu button,.menu a{border-radius:22px !important}
+header{border-radius:0 0 26px 26px !important}
+.cartao,.caixa,.aviso,.lado>*{outline-offset:-9px}

@@ -13,9 +13,9 @@
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { background: #fdfcf2; font-family: Outfit, Arial, sans-serif; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
-svg { flex: 1; min-height: 0; width: 100%; padding: 8px 0; }
-.entrar { align-self: center; margin: 4px 0 16px; padding: 14px 48px; font-size: 20px; font-weight: 700; color: #000; background: #f6fc06; border: 2px solid #000; border-radius: 999px; text-decoration: none; }
+body { background: #bfe6ff; font-family: Outfit, Arial, sans-serif; height: 100vh; height: 100dvh; overflow: hidden; }
+#cena { display: block; width: 100%; height: 100%; }
+.entrar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; padding: 14px 48px; font-size: 20px; font-weight: 700; color: #000; background: #f6fc06; border: 2px solid #000; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
 .entrar:hover, .entrar:focus-visible { background: #30bdff; }
 .r{fill:none;stroke:#B07D4F;stroke-width:3;stroke-linecap:round}
 .s{fill:none;stroke:#4E9A5B;stroke-width:3;stroke-linecap:round}
@@ -28,14 +28,18 @@ svg { flex: 1; min-height: 0; width: 100%; padding: 8px 0; }
 </style>
 </head>
 <body>
-<svg viewBox="0 0 380 600" overflow="visible" role="img" aria-label="Ecossistema Corpo Rastreado: Estufa, Arquipélago, Mediação, Farofa do Processo e Corpo a Fora sob o telhado da Casa Farofa">
-<line x1="-800" y1="400" x2="1200" y2="400" stroke="#B07D4F" stroke-dasharray="14 5"/>
+<svg id="cena" viewBox="0 0 380 600" role="img" aria-label="Ecossistema Corpo Rastreado: Estufa, Arquipélago, Mediação, Farofa do Processo e Corpo a Fora sob o telhado da Casa Farofa">
+<defs>
+<linearGradient id="gceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset=".6" stop-color="#dff4ff"/><stop offset="1" stop-color="#fff6b8"/></linearGradient>
+<linearGradient id="gterra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dcaa"/><stop offset="1" stop-color="#dcae72"/></linearGradient>
+</defs>
+<g id="ceu"></g>
+<g id="chao"></g>
 <path class="r" d="M52 400V430M134 400V430M228 400V430M320 400V430"/>
 <path class="r" d="M52 454C52 505 110 505 122 534M134 454C132 500 148 510 146 534M190 510V534M228 470C230 500 232 515 234 534M320 454C320 505 270 505 258 534"/>
-<path class="r" d="M92 552C60 552 35 535 0 500M288 552C320 552 345 535 380 500M92 558C65 565 40 580 0 572M288 558C315 565 340 580 380 572" stroke-opacity=".6"/>
-<g fill="#fdfcf2" stroke="#B07D4F" stroke-width="1.5"><rect x="22" y="430" width="60" height="24" rx="4"/><rect x="88" y="430" width="92" height="24" rx="4"/><rect x="190" y="430" width="76" height="40" rx="4"/><rect x="272" y="430" width="96" height="24" rx="4"/><rect x="152" y="486" width="76" height="24" rx="4"/></g>
+<g fill="#fffbd1" stroke="#B07D4F" stroke-width="1.5"><rect x="22" y="430" width="60" height="24" rx="4"/><rect x="88" y="430" width="92" height="24" rx="4"/><rect x="190" y="430" width="76" height="40" rx="4"/><rect x="272" y="430" width="96" height="24" rx="4"/><rect x="152" y="486" width="76" height="24" rx="4"/></g>
 <text class="t" x="52" y="447" text-anchor="middle">Estufa</text><text class="t" x="134" y="447" text-anchor="middle">Arquipélago</text><text class="t" x="228" y="447" text-anchor="middle">Farofa do</text><text class="t" x="228" y="464" text-anchor="middle">Processo</text><text class="t" x="320" y="447" text-anchor="middle">Corpo a Fora</text><text class="t" x="190" y="503" text-anchor="middle">Mediação</text>
-<text x="190" y="558" text-anchor="middle" font-size="18" font-weight="700" textLength="184" lengthAdjust="spacingAndGlyphs" fill="#222">CORPO RASTREADO</text>
+<rect x="84" y="537" width="212" height="30" rx="15" fill="#fffbd1" stroke="#8A5A32" stroke-width="1.5"/><text x="190" y="558" text-anchor="middle" font-size="18" font-weight="700" textLength="184" lengthAdjust="spacingAndGlyphs" fill="#222">CORPO RASTREADO</text>
 <path d="M30 93L190 16L350 93" fill="none" stroke="#B5523B" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
 <g id="telhas"></g>
 <text class="th" x="190" y="72" text-anchor="middle">Casa Farofa</text>
@@ -103,6 +107,87 @@ el('path',{d:'M0 0C-4 -12 -16 -10 -11 -1C-15 6 -5 10 0 0C5 10 15 6 11 -1C16 -10 
 el('animateTransform',{attributeName:'transform',type:'scale',values:'1 1;.35 1;1 1',dur:'.5s',repeatCount:'indefinite'},w);
 el('rect',{x:-1,y:-6,width:2,height:11,rx:1,fill:'#5A4632'},g);
 el('animateMotion',{dur:dur+'s',repeatCount:'indefinite',path:d},g)});
+// Cenário: preenche a tela inteira em volta do ecossistema
+const svg=document.getElementById('cena'),ceu=document.getElementById('ceu'),chao=document.getElementById('chao');
+function montarCena(){
+  const vw=innerWidth,vh=innerHeight,botao=92;
+  const k=Math.min(vw/380,(vh-botao)/590),W=vw/k,H=vh/k,sobra=Math.max(0,H-590-botao/k);
+  const x0=190-W/2,y0=-sobra*.45,x1=x0+W,y1=y0+H;
+  svg.setAttribute('viewBox',`${x0} ${y0} ${W} ${H}`);
+  ceu.textContent='';chao.textContent='';
+  let s=7;const rnd=(a,b)=>{s=(s*16807)%2147483647;return a+(s/2147483647)*(b-a)};
+  const anima=(e,attr,tipo,valores,dur)=>el(tipo?'animateTransform':'animate',Object.assign({attributeName:attr,values:valores,dur:dur+'s',repeatCount:'indefinite'},tipo?{type:tipo,additive:'sum'}:{}),e);
+  // céu ensolarado
+  el('rect',{x:x0,y:y0,width:W,height:400-y0,fill:'url(#gceu)'},ceu);
+  const sx=x0+42,sy=y0+42;
+  el('circle',{cx:sx,cy:sy,r:58,fill:'#FFE766',opacity:.45},ceu);
+  const raios=el('g',{},ceu);
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;el('path',{d:`M${sx+Math.cos(a)*36} ${sy+Math.sin(a)*36}L${sx+Math.cos(a)*54} ${sy+Math.sin(a)*54}`,stroke:'#F7B500','stroke-width':4,'stroke-linecap':'round'},raios)}
+  el('animateTransform',{attributeName:'transform',type:'rotate',from:`0 ${sx} ${sy}`,to:`360 ${sx} ${sy}`,dur:'50s',repeatCount:'indefinite'},raios);
+  el('circle',{cx:sx,cy:sy,r:28,fill:'#FFD21F'},ceu);
+  const nuvens=Math.max(3,Math.round(W/150));
+  for(let i=0;i<nuvens;i++){
+    const x=x0+(i+.6)*W/nuvens,y=y0+rnd(20,i%2?230:90),g=el('g',{fill:'#fff',opacity:.85},ceu),n=el('g',{transform:`translate(${x} ${y}) scale(${rnd(.6,1.1)})`},g);
+    [[0,0,16],[18,-8,18],[38,0,15],[18,5,17]].forEach(([cx,cy,r])=>el('circle',{cx,cy,r},n));
+    anima(g,'transform','translate',`-14 0;14 0;-14 0`,rnd(14,24));
+  }
+  for(let i=0;i<Math.round(W/70);i++){
+    const x=rnd(x0,x1),y=rnd(y0+30,190),g=el('g',{},ceu);
+    el('path',{d:`M${x-9} ${y}q4 -7 9 0q5 -7 9 0`,fill:'none',stroke:'#3D5A6C','stroke-width':1.8,'stroke-linecap':'round'},g);
+    anima(g,'transform','translate',`0 0;${rnd(10,40)} ${rnd(-12,12)};0 0`,rnd(9,16));
+  }
+  // morros ao fundo
+  el('path',{d:`M${x0} 400V350Q${x0+W*.2} 305 ${x0+W*.45} 360T${x1} 335V400Z`,fill:'#CFE8A0'},ceu);
+  el('path',{d:`M${x0} 400V378Q${x0+W*.3} 345 ${x0+W*.6} 385T${x1} 370V400Z`,fill:'#AFD67C'},ceu);
+  // árvores do lado de fora (quando há largura)
+  for(const lado of [-1,1])for(let d=250;d<W/2+40;d+=rnd(80,130)){
+    const x=190+lado*d,h=rnd(80,190),g=el('g',{},ceu);
+    el('path',{d:`M${x} 400q${rnd(-8,8)} ${-h/2} 0 ${-h}`,stroke:'#8A5A32','stroke-width':7,fill:'none'},g);
+    const cor=['#4E9A5B','#2F7D4A','#74B45E','#3FA796'][Math.floor(rnd(0,4))];
+    for(let i=0;i<11;i++)el('circle',{cx:x+rnd(-32,32),cy:400-h+rnd(-28,24),r:rnd(14,26),fill:cor,opacity:.93},g);
+    for(let i=0;i<7;i++)el('circle',{cx:x+rnd(-30,30),cy:400-h+rnd(-26,22),r:3.5,fill:['#E2725B','#F2C14E','#D6548A'][i%3]},g);
+  }
+  // terra e raízes por toda a parte de baixo
+  el('rect',{x:x0,y:400,width:W,height:y1-400,fill:'url(#gterra)'},chao);
+  const raizes=el('g',{fill:'none',stroke:'#8A5A32','stroke-linecap':'round'},chao);
+  function galho(x,y,ang,len,larg,nivel){
+    if(nivel<1||len<8)return;
+    const a=ang+rnd(-.35,.35),x2=x+Math.cos(a)*len,y2=Math.max(412,y+Math.sin(a)*len);
+    el('path',{d:`M${x} ${y}Q${(x+x2)/2+rnd(-14,14)} ${(y+y2)/2+rnd(-14,14)} ${x2} ${y2}`,'stroke-width':larg,opacity:.3+nivel*.1},raizes);
+    galho(x2,y2,a+rnd(-.2,.5),len*.8,larg*.7,nivel-1);
+    if(rnd(0,1)>.25)galho(x2,y2,a-rnd(.3,1),len*.7,larg*.6,nivel-1);
+  }
+  const fundo=Math.max(90,y1-556),longe=Math.max(70,W/5);
+  [Math.PI,Math.PI*.9,Math.PI*.78,0,Math.PI*.1,Math.PI*.22].forEach((a,i)=>galho(a>1.5?100:280,552,a,longe*(i%3?.8:1),7,6));
+  for(let i=0;i<7;i++)galho(120+i*23,570,Math.PI/2+(i-3)*.28,fundo*.32,5.5,5);
+  for(let x=x0+25;x<x1;x+=rnd(45,70))if(x<20||x>360)galho(x,405,Math.PI/2,rnd(35,70),4,4);
+  // vida debaixo da terra
+  for(let i=0;i<W*(y1-400)/2600;i++){el('ellipse',{cx:rnd(x0,x1),cy:rnd(412,y1),rx:rnd(1.5,5),ry:rnd(1,3.5),fill:'#A9743F',opacity:.45},chao)}
+  [[x0+40,490],[x1-60,520],[x0+W*.28,y1-40],[x0+W*.76,y1-55]].forEach(([x,y],i)=>{
+    const g=el('g',{},chao);
+    el('path',{d:`M${x} ${y}q7 -9 14 0t14 0t14 0`,fill:'none',stroke:'#D97B7B','stroke-width':5,'stroke-linecap':'round'},g);
+    anima(g,'transform','translate',`0 0;${i%2?-16:16} 0;0 0`,6+i);
+  });
+  // grama, flores e bichinhos ao longo de todo o chão
+  for(let x=x0;x<x1;x+=rnd(7,13)){el('path',{d:`M${x} 402q${rnd(-4,0)} ${-rnd(7,14)} ${rnd(-6,-2)} ${-rnd(9,17)}M${x} 402q1 -8 ${rnd(-1,3)} ${-rnd(10,19)}M${x} 402q3 -6 ${rnd(4,8)} ${-rnd(8,14)}`,fill:'none',stroke:['#4E9A5B','#2F7D4A','#74B45E'][Math.floor(rnd(0,3))],'stroke-width':1.8,'stroke-linecap':'round'},chao)}
+  for(let x=x0+12;x<x1;x+=rnd(28,46)){
+    if(x>15&&x<365)continue;
+    const h=rnd(18,46),g=el('g',{},chao),cor=['#E2725B','#F2C14E','#D6548A','#9B8AC4','#fff'][Math.floor(rnd(0,5))];
+    el('path',{d:`M${x} 401q3 ${-h/2} 0 ${-h}`,stroke:'#4E9A5B','stroke-width':2.2,fill:'none'},g);
+    for(let p=0;p<6;p++)el('ellipse',{cx:x,cy:401-h-6,rx:3.5,ry:6,fill:cor,transform:`rotate(${p*60} ${x} ${401-h})`},g);
+    el('circle',{cx:x,cy:401-h,r:3.5,fill:'#F7B500'},g);
+    anima(g,'transform','rotate',`-3 ${x} 401;3 ${x} 401;-3 ${x} 401`,rnd(3,6));
+  }
+  // abelhas soltas pelo céu
+  for(let i=0;i<Math.max(4,Math.round(W/110));i++){
+    const x=rnd(x0+20,x1-20),y=rnd(110,330),g=el('g',{},ceu),b=el('g',{transform:`translate(${x} ${y})`},g);
+    el('ellipse',{cx:-2,cy:-4,rx:3,ry:4,fill:'#fff',stroke:'#888','stroke-width':.5},b);
+    el('ellipse',{rx:6,ry:4,fill:'#F7B500'},b);el('path',{d:'M-1 -4V4M3 -3V3',stroke:'#3a2a1a','stroke-width':1.6},b);
+    anima(g,'transform','translate',`0 0;${rnd(-30,30)} ${rnd(-22,22)};${rnd(-20,20)} ${rnd(-15,15)};0 0`,rnd(6,11));
+  }
+}
+montarCena();
+let espera;addEventListener('resize',()=>{clearTimeout(espera);espera=setTimeout(montarCena,200)});
 </script>
 </body>
 </html>
