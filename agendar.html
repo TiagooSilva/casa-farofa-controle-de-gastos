@@ -130,7 +130,8 @@
         <div id="bl-ingonde-outro" class="oculto"><label for="ingOndeOutro">Onde?</label><input id="ingOndeOutro"></div>
       </div>
 
-      <label>Quer divulgar na agenda da Casa Farofa?</label>
+      <label>Quer divulgar na agenda da Casa Farofa no nosso instagram?</label>
+      <p class="ajuda" style="margin:2px 0 6px">Se sim, depois da confirmação você preenche o <a href="https://forms.gle/6nPXZp73PjDXY8Mx8" target="_blank" rel="noopener">formulário de divulgação</a>.</p>
       <div class="opcoes" id="o-divulgar"></div>
     </div>
 
@@ -140,9 +141,9 @@
       <label for="tecnicoOutro">Precisa de mais alguma coisa técnica? (opcional)</label><input id="tecnicoOutro">
 
       <div id="bl-rider">
-        <label>Tem rider ou ficha técnica?</label>
-        <div class="opcoes" id="o-rider"></div>
-        <div id="bl-rider-link" class="oculto sub"><label for="riderLink">Cole o link (Drive ou Dropbox)</label><input id="riderLink" type="url" inputmode="url" placeholder="https://"></div>
+        <label for="riderLink">Link do rider / mapa de luz / rider de som (opcional)</label>
+        <input id="riderLink" type="url" inputmode="url" placeholder="https://">
+        <p class="ajuda" style="margin:4px 0 0">Ainda não tem? Deixe em branco e responda o e-mail de confirmação com o arquivo.</p>
       </div>
     </div>
 
@@ -302,7 +303,7 @@ function val(id) { var r = document.querySelector('input[name="' + id + '"]:chec
 function marcados(id) { return [].slice.call(document.querySelectorAll('input[name="' + id + '"]:checked')).map(function (x) { return x.value; }); }
 function montar() {
   selecao('formato', L.formato); selecao('pessoas', L.pessoas); selecao('ingOnde', L.onde);
-  radios('o-ingresso', L.sn); radios('o-divulgar', L.divulgar); checks('o-tecnico', L.tecnico); radios('o-rider', L.sn);
+  radios('o-ingresso', L.sn); radios('o-divulgar', L.divulgar); checks('o-tecnico', L.tecnico);
   checks('o-regras', REGRAS); radios('o-extra', L.sn); checks('o-extraItens', L.extra); radios('o-pagamento', L.pagamento); radios('o-condicoes', L.condicoes); radios('o-alt', L.alt);
 }
 function atualizar(el) {
@@ -313,7 +314,6 @@ function atualizar(el) {
   mostrar('bl-formato-outro', false);
   mostrar('bl-ingresso', val('o-ingresso') === 'Sim');
   mostrar('bl-ingonde-outro', val('o-ingresso') === 'Sim' && $('ingOnde').value === 'Outro');
-  mostrar('bl-rider-link', val('o-rider') === 'Sim');
   mostrar('bl-extra-itens', val('o-extra') === 'Sim');
   mostrar('bl-cond-texto', val('o-condicoes') === L.condicoes[1]);
 }
@@ -343,8 +343,7 @@ function validar() {
   }
   if (!val('o-divulgar')) f.push('Diga se quer divulgar na agenda.');
   if (!marcados('o-tecnico').length) f.push('Marque o que precisa de equipamento (ou "Nenhuma").');
-  if (!val('o-rider')) f.push('Diga se tem rider ou ficha técnica.');
-  if (val('o-rider') === 'Sim' && !/^https?:\/\/\S+\.\S+/.test(v('riderLink'))) f.push('Cole o link do rider (começa com https://).');
+  if (v('riderLink') && !/^https?:\/\/\S+\.\S+/.test(v('riderLink'))) f.push('Cole o link do rider (começa com https://).');
   if (TIPO === 'externo') {
     if (!val('o-extra')) f.push('Diga se vai ter comida, bebida, cozinha ou limpeza extra.');
     if (val('o-extra') === 'Sim' && !marcados('o-extraItens').length) f.push('Marque o que vai ter de comida, bebida ou limpeza extra.');
@@ -369,12 +368,12 @@ function enviar() {
     formato: $('formato').value, formatoOutro: v('formatoOutro'), pessoas: $('pessoas').value,
     ingresso: val('o-ingresso'), ingValor: v('ingValor'), ingOnde: $('ingOnde').value, ingOndeOutro: v('ingOndeOutro'),
     divulgar: val('o-divulgar'), tecnico: marcados('o-tecnico'), tecnicoOutro: v('tecnicoOutro'),
-    rider: val('o-rider') === 'Sim' ? v('riderLink') : '', extra: val('o-extra'), extraItens: marcados('o-extraItens'),
+    rider: v('riderLink'), extra: val('o-extra'), extraItens: marcados('o-extraItens'),
     pagamento: val('o-pagamento'), condicoes: val('o-condicoes'), condTexto: v('condTexto'), alternativa: val('o-alt'), obs: v('obs')
   };
   chamar('pub_pedido', d).then(function () {
     $('formulario').className = 'oculto';
-    $('pronto').innerHTML = '<b>Pedido enviado!</b><br>Enviamos uma cópia para ' + esc(d.email) + '. Atenção: o horário <b>ainda não está confirmado</b>. A equipe confere a agenda e responde por e-mail. Para continuar a conversa, responda a esse e-mail.';
+    $('pronto').innerHTML = '<b>Pedido enviado!</b><br>Enviamos uma cópia para ' + esc(d.email) + '. Atenção: o horário <b>ainda não está confirmado</b>. A equipe confere a agenda e responde por e-mail. Para continuar a conversa, responda a esse e-mail.' + (d.divulgar === 'Sim' ? '<br><br>Você pediu para divulgar na agenda. Depois da confirmação, preencha o <a href="'+L+'" target="_blank" rel="noopener">formulário de divulgação</a>.' : '');
     mostrar('pronto', true); window.scrollTo(0, 0);
   }).catch(function (e) { $('enviar').disabled = false; $('erro-envio').textContent = e.message; mostrar('erro-envio', true); DISP = {}; if ($('dia').value) carregarDia(); });
 }
