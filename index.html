@@ -10,47 +10,47 @@
 </script>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Arial, sans-serif; background: #faf8f5; color: #222; line-height: 1.5; }
-  header { background: #3b2a20; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  header b { font-size: 18px; }
-  header a.entrar { color: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 8px; padding: 8px 14px; font-size: 14px; text-decoration: none; white-space: nowrap; }
-  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 60px; }
-  .topo { padding: 8px 0 20px; }
-  h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.2; }
-  .topo p { font-size: 17px; margin: 0 0 8px; color: #444; max-width: 640px; }
-  .cartoes { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
-  .cartao { display: block; background: #fff; border: 1px solid #e3ddd5; border-radius: 12px; padding: 18px; color: inherit; text-decoration: none; }
-  .cartao b { display: block; font-size: 18px; margin-bottom: 6px; }
-  .cartao span { color: #555; font-size: 15px; }
-  .cartao.dest { background: #8a3b12; border-color: #8a3b12; color: #fff; }
-  .cartao.dest span { color: #fbe9de; }
-  .cartao:hover { border-color: #8a3b12; }
-  h2 { font-size: 20px; margin: 34px 0 6px; }
-  .faixa { background: #fff; border: 1px solid #e3ddd5; border-radius: 12px; padding: 18px; }
-  .faixa p { margin: 0 0 8px; }
-  .dados { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; font-size: 15px; }
-  a { color: #8a3b12; }
-  footer { text-align: center; color: #777; font-size: 13px; padding: 20px 16px 40px; }
+  body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; }
+  .faixa-img { background: #f6fc06 url('https://static.wixstatic.com/media/4c8748_8257f3c2578f412a8b171e9c79a2cb20~mv2.jpg') center / cover; padding: 40px 16px; }
+  .caixa { background: #f6fc06; max-width: 760px; margin: 0 auto; padding: 28px 24px; text-align: center; }
+  .caixa h1 { font-size: 26px; margin: 0 0 14px; line-height: 1.2; text-transform: none; font-weight: 500; }
+  .caixa p { margin: 0 0 12px; font-size: 17px; }
+  main { max-width: 1000px; margin: 0 auto; padding: 28px 16px 60px; }
+  .cartoes { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .cartao { display: block; background: #fff; border: 1px solid #cfcfcf; padding: 18px; color: inherit; text-decoration: none; }
+  .cartao b { display: block; font-family: 'Barlow Condensed', Arial Narrow, Arial, sans-serif; font-size: 22px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .cartao span { font-size: 16px; }
+  .cartao.dest { background: #f6fc06; border: 2px solid #000; }
+  .cartao:hover { border-color: #000; background: #000; color: #f6fc06; }
+  h2 { margin: 34px 0 10px; font-size: 22px; }
+  .dados { display: grid; grid-template-columns: 1fr; gap: 14px; font-size: 16px; }
+  footer { text-align: center; color: #555; font-size: 14px; padding: 20px 16px 40px; }
   @media (min-width: 700px) {
     .cartoes { grid-template-columns: 1fr 1fr 1fr; }
     .dados { grid-template-columns: 1fr 1fr 1fr; }
-    h1 { font-size: 38px; }
-    header { padding: 16px 32px; }
+    .faixa-img { padding: 70px 32px; }
+    .caixa { padding: 36px 40px; }
+    .caixa h1 { font-size: 30px; }
   }
 </style>
+<link rel="stylesheet" href="tema.css">
 </head>
 <body>
 <header>
-  <b>Casa Farofa</b>
-  <a class="entrar" href="sistema.html">Entrar</a>
+  <a class="logo" href="./">Casa Farofa</a>
+  <nav><a href="./" class="at">Início</a><a href="agendar.html">Pedir espaço</a><a href="sistema.html">Entrar</a><a href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">Sobre a Casa</a></nav>
 </header>
 
-<main>
-  <section class="topo">
-    <h1>Casa Farofa</h1>
-    <p>Um espaço cultural no Bixiga, em São Paulo: lugar de encontro, de possibilidades e de formação de público.</p>
-  </section>
+<div class="faixa-img">
+  <div class="caixa">
+    <h1>Casa Farofa: território de encontros e insurgência criativa</h1>
+    <p>Mais que um espaço de ensaio, a Casa Farofa é uma ideia de construção coletiva e independente.</p>
+    <p>Aqui, teatro, dança e as muitas linguagens da cena se entrelaçam em diversos processos, trocas e saberes.</p>
+    <p>A Casa é abrigo, é cuidado, é construção conjunta.</p>
+  </div>
+</div>
 
+<main>
   <section class="cartoes">
     <a class="cartao dest" href="agendar.html">
       <b>Pedir um espaço</b>
@@ -60,28 +60,20 @@
       <b>Conheça os espaços</b>
       <span>Sala 1, Sala 2, Sala 3, Teatro da Vertigem e Terraço.</span>
     </a>
-    <a class="cartao" href="https://www.instagram.com/farofasp" target="_blank" rel="noopener">
-      <b>Agenda e novidades</b>
-      <span>A programação da Casa fica no Instagram @farofasp.</span>
+    <a class="cartao" href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">
+      <b>A proposta e as políticas de uso</b>
+      <span>Como a Casa funciona e como cuidamos do espaço, no site da Corpo Rastreado.</span>
     </a>
   </section>
 
   <h2>Informações</h2>
-  <div class="faixa">
-    <div class="dados">
-      <div><b>Funcionamento</b><br>Todos os dias, das 9h às 22h. Som alto só até 21h30.</div>
-      <div><b>Contato</b><br>Tudo é combinado por e-mail:<br><a href="mailto:casafarofa240@gmail.com">casafarofa240@gmail.com</a></div>
-      <div><b>Cancelamento</b><br>Gratuito até 72h antes do horário reservado.</div>
-    </div>
-  </div>
-
-  <h2>Corpo Rastreado</h2>
-  <div class="faixa">
-    <p>A Casa Farofa é parte da Corpo Rastreado, associação cultural de artes cênicas.</p>
-    <p>Produtores e produtoras da Corpo Rastreado pedem espaço pela mesma página de agendamento e acessam o sistema interno pelo botão <b>Entrar</b>.</p>
+  <div class="dados">
+    <div><b>Funcionamento</b><br>Todos os dias, das 9h às 22h. Som alto só até 21h30.</div>
+    <div><b>Contato</b><br>Tudo é combinado por e-mail:<br><a href="mailto:casafarofa240@gmail.com">casafarofa240@gmail.com</a></div>
+    <div><b>Onde</b><br>Rua 13 de Maio, 240, Bela Vista, São Paulo.<br><a href="https://www.instagram.com/farofasp" target="_blank" rel="noopener">Instagram @farofasp</a></div>
   </div>
 </main>
 
-<footer>Casa Farofa · Bixiga, São Paulo</footer>
+<footer>Casa Farofa · parte da <a href="https://www.corporastreado.com" target="_blank" rel="noopener">Corpo Rastreado</a></footer>
 </body>
 </html>
