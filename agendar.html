@@ -23,8 +23,15 @@
   .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .esp { width: 100%; margin-top: 8px; }
   .esp b { display: block; margin-bottom: 6px; }
-  .barra { position: relative; height: 14px; background: #d7efdc; border-radius: 7px; overflow: hidden; }
-  .barra i { position: absolute; top: 0; bottom: 0; background: #d98a7a; }
+  .barra { position: relative; height: 14px; background: #ffd83d; border-radius: 7px; overflow: hidden; }
+  .barra i { position: absolute; top: 0; bottom: 0; background: #d62828; }
+  .aviso { background: #fff4d6; border: 2px solid #d62828; border-radius: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.45; margin: 0 0 14px; }
+  .leg { display: flex; gap: 14px; font-size: 13px; margin: 6px 0 2px; }
+  .leg span::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .leg .v::before { background: #d62828; } .leg .a::before { background: #ffd83d; }
+  .valores div { padding: 8px 0; border-top: 1px solid #eee; font-size: 14px; line-height: 1.4; }
+  .valores div:first-of-type { border-top: 0; }
+  .valores small { color: #666; }
   .livre { font-size: 12px; color: #444; margin-top: 5px; }
   .horas { display: flex; justify-content: space-between; font-size: 10px; color: #888; margin-top: 2px; }
   .pri { background: #8a3b12; color: #fff; border: 0; border-radius: 8px; padding: 13px 16px; font-size: 16px; cursor: pointer; width: 100%; margin-top: 14px; }
@@ -48,7 +55,27 @@
 <main id="app">
 
 <div id="formulario">
-  <p class="ajuda">Veja os horários livres, escolha o espaço de cada data e envie o pedido. <b>O pedido só é confirmado quando você receber o e-mail de confirmação da Casa Farofa.</b></p>
+  <div class="aviso"><b>Atenção:</b> a agenda da Casa muda a todo minuto. <b>O agendamento só vale depois da confirmação por e-mail da Casa Farofa.</b> Preencher esta página não reserva a sala.</div>
+
+  <div class="card">
+    <b>Como funciona</b>
+    <p class="ajuda" style="margin:8px 0 0">1. Preencha esta página por completo.<br>
+    2. Ao enviar, geramos um e-mail para a Casa Farofa. É por esse e-mail que a conversa começa.<br>
+    3. Nossa equipe confere a agenda e responde por e-mail.<br>
+    4. O agendamento só está confirmado quando você receber o e-mail de confirmação da Casa Farofa.<br>
+    5. Solicitações sem resposta há mais de 7 dias corridos serão canceladas, e será preciso fazer um novo pedido.<br>
+    Toda a comunicação é por e-mail (casafarofa240@gmail.com). Não fazemos agendamentos, alterações ou cancelamentos por WhatsApp ou mensagem privada.</p>
+  </div>
+
+  <div class="card valores">
+    <b>Salas e valores</b>
+    <div><b>Sala 1 – Jibóia</b><br><small>11 x 12 m (≈ 132 m²)</small><br>R$ 60/hora</div>
+    <div><b>Sala 2 – Samambaia</b><br><small>6,50 x 10 m (≈ 65 m²)</small><br>R$ 50/hora</div>
+    <div><b>Sala 3 – Lambari</b><br><small>5,30 x 12,60 m (≈ 67 m²)</small><br>R$ 50/hora</div>
+    <div><b>Teatro da Vertigem</b><br><small>15,23 x 11,83 m (área cênica de uso: 12 x 7,5 m)</small><br>R$ 50/hora para ensaios sem uso de equipamentos de som e luz<br>R$ 70/hora para ensaios com uso de equipamentos de som e luz<br>R$ 500,00 a diária para apresentações</div>
+    <div><b>Terraço</b><br>R$ 150/hora para eventos de pequeno porte como lançamentos de livro, bate-papos, encontros. Para festas e apresentações, fazer orçamento.</div>
+    <p class="ajuda" style="margin-bottom:0">Todas as salas têm caixa de som. Cancelamento gratuito até 72h antes. Pagamento via Pix no dia seguinte ao evento.<br><a href="https://drive.google.com/file/d/1AlhtKRflAUU_tpTkbYVqPrhbKyM4Jofb/view?usp=sharing" target="_blank" rel="noopener">Conheça os espaços da Casa Farofa</a></p>
+  </div>
 
   <h2>1. Quem é você?</h2>
   <div class="quem">
@@ -58,7 +85,8 @@
 
   <div id="passo2" class="oculto">
     <h2>2. Datas e espaços</h2>
-    <p class="ajuda">Funcionamos das 9h às 22h (som alto até 21h30). O tempo pedido deve cobrir montagem + atividade + desmontagem (mínimo 2 horas). Verde = livre, rosa = ocupado. Já reservamos um tempo da casa antes de cada uso para a limpeza, então ele aparece como ocupado.</p>
+    <p class="ajuda">Funcionamos das 9h às 22h (som alto até 21h30). O tempo pedido deve cobrir montagem + atividade + desmontagem (mínimo 2 horas).</p>
+    <div class="leg"><span class="v">Vermelho = ocupado</span><span class="a">Amarelo = livre</span></div>
     <div class="card">
       <label for="dia">Escolha o dia</label>
       <input type="date" id="dia" onchange="carregarDia()">
@@ -154,6 +182,8 @@
 
 <script>
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyN_vXhUABylEUJQirHR4wLWDNbgrucCC77lrg0m7ryZe6ifNSQi_H2XCvINunoSy--NQ/exec';
+var APELIDO = { 'SALA 1': 'Jibóia', 'SALA 2': 'Samambaia', 'SALA 3': 'Lambari' };
+var PRECO = { 'SALA 1': 'R$ 60/hora', 'SALA 2': 'R$ 50/hora', 'SALA 3': 'R$ 50/hora', 'VERTIGEM': 'R$ 50/hora (sem som e luz) · R$ 70/hora (com som e luz) · R$ 500 a diária', 'TERRAÇO': 'R$ 150/hora (pequeno porte) · festas e apresentações: orçamento' };
 var TIPO = '', DISP = {}, ESP = [], ABRE = 540, FECHA = 1320, MINIMO = 120, SALA = '', DATAS = [];
 
 function $(id) { return document.getElementById(id); }
@@ -209,7 +239,7 @@ function desenhar(dia, r) {
       var a = Math.max(b[0], ABRE), z = Math.min(b[1], FECHA);
       return z > a ? '<i style="left:' + ((a - ABRE) / tot * 100) + '%;width:' + ((z - a) / tot * 100) + '%"></i>' : '';
     }).join('');
-    h += '<button type="button" class="esp' + (SALA === e.id ? ' on' : '') + '" onclick="escolher(\'' + e.id + '\')"><b>' + esc(e.nome) + '</b>' +
+    h += '<button type="button" class="esp' + (SALA === e.id ? ' on' : '') + '" onclick="escolher(\'' + e.id + '\')"><b>' + esc(e.nome) + (APELIDO[e.id] ? ' – ' + APELIDO[e.id] : '') + '</b><div class="livre" style="margin:0 0 6px">' + esc(PRECO[e.id] || '') + '</div>' +
       '<div class="barra">' + segs + '</div><div class="horas"><span>9h</span><span>12h</span><span>15h</span><span>18h</span><span>22h</span></div>' +
       '<div class="livre">' + (lv.length ? 'Livre: ' + lv.map(function (l) { return hh(l[0]) + '–' + hh(l[1]); }).join(' · ') : 'Sem horário de 2h livre neste dia') + '</div></button>';
   });
