@@ -96,8 +96,11 @@
   <div class="passos">
   <h2>1. Quem é você?</h2>
   <div class="quem">
-    <button type="button" id="q-produtor" onclick="quem('produtor')">Produtor(a) da Corpo Rastreado</button>
-    <button type="button" id="q-externo" onclick="quem('externo')">Projeto de fora<small>quero alugar um espaço</small></button>
+    <button type="button" id="q-produtor" onclick="quem('produtor')">Produtor(a) da Corpo Rastreado<small>área da equipe · pede login</small></button>
+    <button type="button" id="q-externo" onclick="quem('externo')">Não sou da Corpo Rastreado<small>mas quero usar um espaço na Casa Farofa</small></button>
+  </div>
+  <div id="restrito" class="aviso oculto"><b>Área da equipe da Corpo Rastreado.</b> Para pedir espaço como produtor(a), entre antes com o seu link pessoal.<br><br><a class="pri" style="display:inline-block;width:auto;text-decoration:none" href="sistema.html">Entrar</a></div>
+  <div>
   </div>
 
   <div id="passo2" class="oculto">
@@ -202,7 +205,7 @@
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyN_vXhUABylEUJQirHR4wLWDNbgrucCC77lrg0m7ryZe6ifNSQi_H2XCvINunoSy--NQ/exec';
 var APELIDO = { 'SALA 1': 'Jibóia', 'SALA 2': 'Samambaia', 'SALA 3': 'Lambari' };
 var PRECO = { 'SALA 1': 'R$ 60/hora', 'SALA 2': 'R$ 50/hora', 'SALA 3': 'R$ 50/hora', 'VERTIGEM': 'R$ 50/hora (sem som e luz) · R$ 70/hora (com som e luz) · R$ 500 a diária', 'TERRAÇO': 'R$ 150/hora (pequeno porte) · festas e apresentações: orçamento' };
-var TIPO = '', DISP = {}, ESP = [], ABRE = 540, FECHA = 1320, MINIMO = 120, SALA = '', DATAS = [];
+var TOKEN = '', TIPO = '', DISP = {}, ESP = [], ABRE = 540, FECHA = 1320, MINIMO = 120, SALA = '', DATAS = [];
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s === undefined || s === null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
@@ -221,6 +224,19 @@ function chamar(acao, d) {
 }
 
 function quem(t) {
+  mostrar('restrito', false);
+  if (t !== 'produtor') { quemOk(t); return; }
+  var tk = ''; try { tk = localStorage.getItem('cf_token') || ''; } catch (e) {}
+  if (!tk) { restrito(); return; }
+  chamar('pub_eu', { t: tk }).then(function () { TOKEN = tk; quemOk('produtor'); }).catch(function () { restrito(); });
+}
+function restrito() {
+  TIPO = ''; TOKEN = '';
+  $('q-produtor').className = ''; $('q-externo').className = '';
+  mostrar('passo2', false); mostrar('passo3', false);
+  mostrar('restrito', true);
+}
+function quemOk(t) {
   TIPO = t;
   $('q-produtor').className = t === 'produtor' ? 'on' : '';
   $('q-externo').className = t === 'externo' ? 'on' : '';
@@ -379,7 +395,7 @@ function enviar() {
   if (f.length) { $('erro-envio').textContent = f.join('\n'); mostrar('erro-envio', true); $('erro-envio').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   mostrar('erro-envio', false); $('enviar').disabled = true;
   var d = {
-    tipo: TIPO, aceites: marcados('o-regras'), site: v('site'),
+    tipo: TIPO, t: TOKEN, aceites: marcados('o-regras'), site: v('site'),
     datas: DATAS.map(function (x) { return { data: x.data, sala: x.sala, ini: x.ini, fim: x.fim }; }),
     nome: v('nome'), email: v('email'), whatsapp: v('whatsapp'), projeto: v('projeto'),
     formato: $('formato').value, formatoOutro: v('formatoOutro'), pessoas: $('pessoas').value,
