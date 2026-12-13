@@ -7,75 +7,102 @@
 <script>
   // Links antigos do sistema interno (com ?t=...) continuam funcionando
   if (/[?&]t=/.test(location.search)) location.replace('sistema.html' + location.search);
+  // Quem já passou pela abertura nesta visita vai direto para o site
+  else { try { if (sessionStorage.getItem('cf_abertura')) location.replace('inicio.html'); } catch (e) {} }
 </script>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; }
-  html body.home { background: #f6fc06 url('https://static.wixstatic.com/media/4c8748_8257f3c2578f412a8b171e9c79a2cb20~mv2.jpg') center top / 1100px auto repeat !important; }
-  .faixa-img { padding: 40px 16px 8px; }
-  .caixa { background: #f6fc06; max-width: 760px; margin: 0 auto; padding: 28px 24px; text-align: center; }
-  .caixa h1 { font-size: 26px; margin: 0 0 14px; line-height: 1.2; text-transform: none; font-weight: 500; }
-  .caixa p { margin: 0 0 12px; font-size: 17px; }
-  main { max-width: 1000px; margin: 24px auto 0; padding: 24px 16px 40px; background: #fff; border: 2px solid #000; }
-  .cartoes { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .cartao { display: block; background: #fff; border: 1px solid #cfcfcf; padding: 18px; color: inherit; text-decoration: none; }
-  .cartao b { display: block; font-family: 'Barlow Condensed', Arial Narrow, Arial, sans-serif; font-size: 22px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
-  .cartao span { font-size: 16px; }
-  .cartao.dest { background: #f6fc06; border: 2px solid #000; }
-  .cartao:hover { border-color: #000; background: #000; color: #f6fc06; }
-  h2 { margin: 34px 0 10px; font-size: 22px; }
-  .dados { display: grid; grid-template-columns: 1fr; gap: 14px; font-size: 16px; }
-  footer { text-align: center; color: #000; font-size: 14px; padding: 16px; margin: 24px auto 40px; max-width: 1000px; background: #fff; border: 2px solid #000; }
-  @media (max-width: 1040px) { main, footer { margin-left: 12px; margin-right: 12px; } }
-  @media (min-width: 700px) {
-    .cartoes { grid-template-columns: 1fr 1fr 1fr; }
-    .dados { grid-template-columns: 1fr 1fr 1fr; }
-    .faixa-img { padding: 70px 32px; }
-    .caixa { padding: 36px 40px; }
-    .caixa h1 { font-size: 30px; }
-  }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #fdfcf2; font-family: Outfit, Arial, sans-serif; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+svg { flex: 1; min-height: 0; width: 100%; padding: 8px 0; }
+.entrar { align-self: center; margin: 4px 0 16px; padding: 14px 48px; font-size: 20px; font-weight: 700; color: #000; background: #f6fc06; border: 2px solid #000; border-radius: 999px; text-decoration: none; }
+.entrar:hover, .entrar:focus-visible { background: #30bdff; }
+.r{fill:none;stroke:#B07D4F;stroke-width:3;stroke-linecap:round}
+.s{fill:none;stroke:#4E9A5B;stroke-width:3;stroke-linecap:round}
+.lf{opacity:0;transform:scale(.2);animation:g .7s ease forwards}
+@keyframes g{to{opacity:1;transform:scale(1)}}
+.v{stroke-dasharray:400;stroke-dashoffset:400;animation:d 2.6s ease .8s forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+.t,.th{font-size:15px;fill:#222}.th{font-weight:700;font-size:18px}
+@media (prefers-reduced-motion:reduce){.lf,.v{animation:none;opacity:1;transform:none;stroke-dashoffset:0}}
 </style>
-<link rel="stylesheet" href="tema.css">
 </head>
-<body class="home">
-<header>
-  <a class="logo" href="./">Casa Farofa</a>
-  <nav><a href="./" class="at">Início</a><a href="agendar.html">Pedir espaço</a><a href="sistema.html">Área dxs Produtores</a><a href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">Sobre a Casa</a></nav>
-</header>
-
-<div class="faixa-img">
-  <div class="caixa">
-    <h1>Casa Farofa: território de encontros e insurgência criativa</h1>
-    <p>Mais que um espaço de ensaio, a Casa Farofa é uma ideia de construção coletiva e independente.</p>
-    <p>Aqui, teatro, dança e as muitas linguagens da cena se entrelaçam em diversos processos, trocas e saberes.</p>
-    <p>A Casa é abrigo, é cuidado, é construção conjunta.</p>
-  </div>
-</div>
-
-<main>
-  <section class="cartoes">
-    <a class="cartao dest" href="agendar.html">
-      <b>Pedir um espaço</b>
-      <span>Veja os horários livres e peça o seu. O pedido só vale depois da confirmação por e-mail da Casa.</span>
-    </a>
-    <a class="cartao" href="https://drive.google.com/file/d/1AlhtKRflAUU_tpTkbYVqPrhbKyM4Jofb/view?usp=sharing" target="_blank" rel="noopener">
-      <b>Conheça os espaços</b>
-      <span>Sala 1, Sala 2, Sala 3, Teatro da Vertigem e Terraço.</span>
-    </a>
-    <a class="cartao" href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">
-      <b>A proposta e as políticas de uso</b>
-      <span>Como a Casa funciona e como cuidamos do espaço, no site da Corpo Rastreado.</span>
-    </a>
-  </section>
-
-  <h2>Informações</h2>
-  <div class="dados">
-    <div><b>Funcionamento</b><br>Todos os dias, das 9h às 22h. Som alto só até 21h30.</div>
-    <div><b>Contato</b><br>Tudo é combinado por e-mail:<br><a href="mailto:casafarofa240@gmail.com">casafarofa240@gmail.com</a></div>
-    <div><b>Onde</b><br>Rua 13 de Maio, 240, Bela Vista, São Paulo.<br><a href="https://www.instagram.com/farofasp" target="_blank" rel="noopener">Instagram @farofasp</a></div>
-  </div>
-</main>
-
-<footer>Casa Farofa · parte da <a href="https://www.corporastreado.com" target="_blank" rel="noopener">Corpo Rastreado</a></footer>
+<body>
+<svg viewBox="0 0 380 600" overflow="visible" role="img" aria-label="Ecossistema Corpo Rastreado: Estufa, Arquipélago, Mediação, Farofa do Processo e Corpo a Fora sob o telhado da Casa Farofa">
+<line x1="-800" y1="400" x2="1200" y2="400" stroke="#B07D4F" stroke-dasharray="14 5"/>
+<path class="r" d="M52 400V430M134 400V430M228 400V430M320 400V430"/>
+<path class="r" d="M52 454C52 505 110 505 122 534M134 454C132 500 148 510 146 534M190 510V534M228 470C230 500 232 515 234 534M320 454C320 505 270 505 258 534"/>
+<path class="r" d="M92 552C60 552 35 535 0 500M288 552C320 552 345 535 380 500M92 558C65 565 40 580 0 572M288 558C315 565 340 580 380 572" stroke-opacity=".6"/>
+<g fill="#fdfcf2" stroke="#B07D4F" stroke-width="1.5"><rect x="22" y="430" width="60" height="24" rx="4"/><rect x="88" y="430" width="92" height="24" rx="4"/><rect x="190" y="430" width="76" height="40" rx="4"/><rect x="272" y="430" width="96" height="24" rx="4"/><rect x="152" y="486" width="76" height="24" rx="4"/></g>
+<text class="t" x="52" y="447" text-anchor="middle">Estufa</text><text class="t" x="134" y="447" text-anchor="middle">Arquipélago</text><text class="t" x="228" y="447" text-anchor="middle">Farofa do</text><text class="t" x="228" y="464" text-anchor="middle">Processo</text><text class="t" x="320" y="447" text-anchor="middle">Corpo a Fora</text><text class="t" x="190" y="503" text-anchor="middle">Mediação</text>
+<text x="190" y="558" text-anchor="middle" font-size="18" font-weight="700" textLength="184" lengthAdjust="spacingAndGlyphs" fill="#222">CORPO RASTREADO</text>
+<path d="M30 93L190 16L350 93" fill="none" stroke="#B5523B" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<g id="telhas"></g>
+<text class="th" x="190" y="72" text-anchor="middle">Casa Farofa</text>
+<g id="pend"></g>
+<g transform="translate(0 90)">
+<g id="vine">
+<path class="v" d="M188 396C180 370 186 330 182 308"/>
+<path class="v" d="M182 308C165 294 150 316 128 304C105 292 85 316 58 303C36 292 22 306 0 278"/>
+<path class="v" d="M182 308C200 294 215 316 238 304C262 292 285 316 312 303C338 292 356 300 380 270"/>
+<path class="v" d="M182 308C170 275 196 250 180 218C168 196 184 182 168 172"/>
+<path class="v" d="M274 305C262 280 286 258 270 232C262 218 276 208 272 200"/>
+</g>
+<g id="folhas"></g>
+<path class="s" d="M52 310V262M134 310C132 296 112 294 108 280M134 310C132 290 122 278 124 262M134 310C138 288 146 278 144 258M134 310C140 296 158 294 162 278M228 310C222 250 238 200 228 130M320 310C324 270 308 240 312 204"/>
+<path d="M52 270C34 272 26 260 26 248C42 248 52 256 52 270ZM52 264C70 264 78 252 78 240C62 240 52 250 52 264Z" fill="#6DBB6F"/>
+<path d="M20 310V256C20 208 84 208 84 256V310" fill="none" stroke="#5AA9B8" stroke-width="2"/>
+<g fill="#3FA796"><circle cx="108" cy="278" r="9"/><circle cx="124" cy="260" r="10"/><circle cx="144" cy="256" r="9"/><circle cx="162" cy="276" r="10"/><circle cx="116" cy="298" r="7"/><circle cx="135" cy="284" r="8"/><circle cx="153" cy="297" r="7"/><circle cx="137" cy="236" r="7"/></g>
+<g transform="translate(228 122)" fill="#E2725B"><ellipse cy="-22" rx="12" ry="20"/><ellipse cy="22" rx="12" ry="20"/><ellipse cx="-22" rx="20" ry="12"/><ellipse cx="22" rx="20" ry="12"/><g transform="rotate(45)" fill="#EE9A4D"><ellipse cy="-20" rx="10" ry="17"/><ellipse cy="20" rx="10" ry="17"/><ellipse cx="-20" rx="17" ry="10"/><ellipse cx="20" rx="17" ry="10"/></g><circle r="13" fill="#F2C14E"/></g>
+<g stroke="#9B8AC4" stroke-width="1.5" fill="#9B8AC4"><path d="M312 200L290 186M312 200L296 170M312 200L314 166M312 200L334 176M312 200L336 198M312 200L292 208"/><circle cx="290" cy="186" r="4"/><circle cx="296" cy="170" r="4"/><circle cx="314" cy="166" r="4"/><circle cx="334" cy="176" r="4"/><circle cx="336" cy="198" r="4"/><circle cx="292" cy="208" r="4"/><circle cx="312" cy="200" r="6"/></g>
+<g id="sem" stroke="#9B8AC4" stroke-width="1.5" fill="#9B8AC4"></g>
+</g>
+<g id="visita"></g>
+</svg>
+<a class="entrar" href="inicio.html" onclick="try { sessionStorage.setItem('cf_abertura', '1') } catch (e) {}">Entrar no site</a>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function folha(p,x,y,ang,s,cor,atraso){
+const o=el('g',{transform:`translate(${x} ${y}) rotate(${ang}) scale(${s})`},p);
+const g=el('g',{class:'lf',style:`animation-delay:${atraso}s`},o);
+el('path',{d:'M0 0C3 -9 12 -10 20 0C12 10 3 9 0 0Z',fill:cor},g);
+el('path',{d:'M0 0L17 0M5 0L9 -4M5 0L9 4M10 0L14 -3M10 0L14 3',fill:'none',stroke:'#1F5C38','stroke-width':.7},g);
+}
+function flor(p,x,y,atraso){const o=el('g',{transform:`translate(${x} ${y})`},p),g=el('g',{class:'lf',style:`animation-delay:${atraso}s`},o);for(let k=0;k<5;k++)el('ellipse',{cy:-4,rx:2.6,ry:4.2,fill:'#D6548A',transform:`rotate(${k*72})`},g);el('circle',{r:2.2,fill:'#F2C14E'},g)}
+const verdes=['#2F7D4A','#4E9A5B','#74B45E','#23693F','#94C36B'];
+const vine=document.getElementById('vine'),fol=document.getElementById('folhas');
+[...vine.querySelectorAll('path')].forEach((p,n)=>{
+p.setAttribute('fill','none');p.setAttribute('stroke','#5C7A3A');p.setAttribute('stroke-width','1.8');
+const L=p.getTotalLength();let i=0;
+for(let l=12;l<L;l+=15,i++){
+const a=p.getPointAtLength(l),b=p.getPointAtLength(Math.min(l+1,L)),t=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,lado=i%2?1:-1;
+if(n===0&&a.y>312)continue;
+folha(fol,a.x,a.y,t+lado*(55+(i*17)%35),.4+((i*7)%4)*.07,verdes[(i+n)%5],.8+2.6*l/L);
+}
+if(n>2){const f=p.getPointAtLength(L);flor(fol,f.x,f.y,3.6)}
+});
+const telhas=document.getElementById('telhas');
+for(let x=38;x<=342;x+=16){const y=16+Math.abs(x-190)*.48;el('path',{d:`M${x-7} ${y-1}Q${x} ${y+9} ${x+7} ${y-1}`,fill:'none',stroke:'#E8957A','stroke-width':1.5},telhas)}
+const pend=document.getElementById('pend');
+[[46,26,50],[102,32,46],[278,30,46],[334,28,50]].forEach(([x,c,h],n)=>{
+const y=22+Math.abs(x-190)*.48,g=el('g',{},pend);
+el('animateTransform',{attributeName:'transform',type:'rotate',values:`-3 ${x} ${y};3 ${x} ${y};-3 ${x} ${y}`,dur:(5+n*.6)+'s',repeatCount:'indefinite'},g);
+el('path',{d:`M${x} ${y}V${y+c-14}M${x} ${y+c-14}L${x-10} ${y+c}M${x} ${y+c-14}L${x+10} ${y+c}`,stroke:'#8A6A48',fill:'none'},g);
+[-9,0,9].forEach((dx,k)=>{const len=h*(k===1?1:.7),y0=y+c+6,p=el('path',{d:`M${x+dx} ${y0}q${dx||6} ${len/2} ${dx/3} ${len}`,fill:'none',stroke:'#4E7D3A','stroke-width':1.3},g),L=p.getTotalLength();
+for(let l=7,i=0;l<L;l+=9,i++){const a=p.getPointAtLength(l);folha(g,a.x,a.y,i%2?35:145,.42,verdes[(i+k+n)%5],1.5+l/60)}});
+el('path',{d:`M${x-12} ${y+c}H${x+12}L${x+8} ${y+c+13}H${x-8}Z`,fill:'#C8694A'},g);
+});
+const sem=document.getElementById('sem');
+[['M314 166C330 130 350 110 394 90',5,0],['M334 176C345 150 365 155 394 134',6,-2],['M300 168C300 120 350 100 394 40',7,-4],['M290 186C310 120 330 60 380 -10',9,-3]].forEach(s=>{
+const g=el('g',{},sem);el('path',{d:'M0 0V9M0 0L-6 -5M0 0L0 -8M0 0L6 -5'},g);el('circle',{cy:10,r:2.5},g);el('animateMotion',{dur:s[1]+'s',begin:s[2]+'s',repeatCount:'indefinite',path:s[0]},g)});
+const vis=document.getElementById('visita');
+[['M-20 180C40 150 20 270 80 250C130 235 60 190 -20 180','#D99A1E',11],['M400 250C340 230 370 330 290 320C240 315 330 270 400 250','#D6548A',13],['M-20 40C30 70 50 30 90 130C50 120 10 90 -20 40','#5AA9B8',12]].forEach(([d,cor,dur])=>{
+const g=el('g',{fill:cor},vis),w=el('g',{},g);
+el('path',{d:'M0 0C-4 -12 -16 -10 -11 -1C-15 6 -5 10 0 0C5 10 15 6 11 -1C16 -10 4 -12 0 0Z'},w);
+el('animateTransform',{attributeName:'transform',type:'scale',values:'1 1;.35 1;1 1',dur:'.5s',repeatCount:'indefinite'},w);
+el('rect',{x:-1,y:-6,width:2,height:11,rx:1,fill:'#5A4632'},g);
+el('animateMotion',{dur:dur+'s',repeatCount:'indefinite',path:d},g)});
+</script>
 </body>
 </html>

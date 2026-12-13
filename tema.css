@@ -66,3 +66,33 @@ header{box-shadow:0 6px 18px rgba(0,0,0,.25)}
 header span{color:#000;font-size:14px;opacity:.75;margin-left:14px}
 .voltar-site{display:inline-block;margin:0 0 12px;padding:8px 16px;border:2px solid #000;border-radius:999px;background:#f6fc06;color:#000;font-weight:700;text-decoration:none;font-size:15px}
 @media (min-width:980px){body{zoom:1.22}}
+
+/* ===== Sem bloco branco atrás dos blocos: o papel de parede aparece ===== */
+main,main#app{background:transparent !important;border:0 !important;box-shadow:none !important;outline:0 !important}
+.card{background:#fff;border:1.5px solid #000 !important;border-radius:14px !important;padding:18px;margin-bottom:16px}
+.card h2{display:block;margin-top:0}
+.card h2::before{content:none}
+.infos{margin-top:18px}
+
+/* ===== Letras maiores e iguais em todas as páginas ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:18px !important;line-height:1.5}
+p,li,label,td,th,summary,.cartao span,.caixa p,.dados,.valores div,.regras,.item,.erro,.ok,.aviso,.opcoes label,.leg,.leg-cal,p.ajuda{font-size:18px !important}
+small,.quem small,.valores small,.livre,footer,header span{font-size:16px !important}
+.horas{font-size:14px !important}
+input,select,textarea{font-size:18px !important;min-height:48px}
+input[type=checkbox],input[type=radio]{min-height:0;width:24px !important;height:24px !important}
+button,.pri,.sec,.voltar-site{font-size:18px !important;min-height:48px}
+.cal .dia{font-size:20px !important}
+h1,h1.titulo,.caixa h1{font-size:clamp(28px,7vw,44px) !important}
+h2{font-size:24px !important}
+.cartao b,.cartao h3{font-size:22px !important}
+header{justify-content:flex-start !important}
+header .logo,header a.logo,header b{font-size:26px !important;width:100%}
+header nav a{font-size:19px !important;padding:8px 0 !important}
+@media (min-width:700px){header .logo,header a.logo,header b{width:auto;margin-right:auto !important}}
+
+/* ===== Passar o mouse: azul do tema no lugar do preto ===== */
+.pri:hover,.sec:hover,.voltar-site:hover,.cartao:hover,.cartao.dest:hover,button.pri:hover,a.pri:hover{background:#30bdff !important;color:#000 !important;border-color:#000 !important}
+.quem button:hover,.esp:hover{background:#e3f5ff !important;color:#000 !important}
+.quem button.on:hover,.esp.on:hover{background:#f6fc06 !important}

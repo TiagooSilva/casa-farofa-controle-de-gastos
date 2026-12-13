@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casa Farofa – Pedir espaço</title>
+<title>Agendamento Casa Farofa</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Arial, sans-serif; background: #faf8f5; color: #222; }
@@ -47,12 +47,35 @@
   .opcoes input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; }
   .sub { margin-left: 6px; padding-left: 12px; border-left: 3px solid #e3c9b8; }
   .isca { position: absolute; left: -9999px; }
+  .cal-topo { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; }
+  .cal-topo strong { font-size: 22px; }
+  .cal-topo button { min-width: 56px; min-height: 48px; }
+  .cal-topo button[disabled] { opacity: .3; }
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .cal .sem { text-align: center; font-size: 15px; font-weight: 700; }
+  .cal .dia { min-height: 52px; padding: 0; font-size: 20px; font-weight: 700; border: 2px solid #000; border-radius: 10px; color: #000; cursor: pointer; background: #fff; }
+  .cal .dia small { display: block; font-size: 14px; line-height: 1; }
+  .cal .livre { background: #f6fc06; margin: 0; }
+  .cal .livre:hover, .cal .livre:focus-visible { background: #bfe8ff; }
+  .cal .cheio { background: #f3b4ae; text-decoration: line-through; cursor: default; }
+  .cal .off { border-color: #ddd; color: #999; cursor: default; }
+  .cal .sel { background: #30bdff !important; }
+  .cal-erro { grid-column: 1 / -1; }
+  .leg-cal { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; }
+  .leg-cal span::before { content: ''; display: inline-block; width: 16px; height: 16px; border: 2px solid #000; border-radius: 4px; margin-right: 6px; vertical-align: -3px; }
+  .leg-cal .l::before { background: #f6fc06; } .leg-cal .c::before { background: #f3b4ae; } .leg-cal .s::before { background: #30bdff; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #000; color: #fff; font-style: normal; font-size: 19px; margin-right: 8px; vertical-align: middle; }
+  .guia { padding-left: 24px; } .guia li { margin-bottom: 8px; }
+  summary { cursor: pointer; font-weight: 800; }
+  .titulo { display: table; background: #f6fc06; padding: 6px 14px; border: 2px solid #000; border-radius: 14px; margin: 0 auto 18px; text-align: center; }
+  .passos .card, .lado .card { scroll-margin-top: 12px; }
+  .grande { width: 100%; min-height: 52px; margin-top: 12px; }
+  #passo2, #passo3 { scroll-margin-top: 12px; }
   #carga { position: fixed; inset: 0; background: rgba(255,255,255,.7); display: none; align-items: center; justify-content: center; font-size: 17px; }
   @media (min-width: 980px) {
     main { max-width: 1180px; padding: 24px 32px 80px; }
     #formulario { display: grid; grid-template-columns: 400px 1fr; gap: 32px; align-items: start; }
     .lado { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
-    .passos > h2:first-child { margin-top: 0; }
     #espacos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
     #espacos .esp:last-child:nth-child(odd) { grid-column: 1 / -1; }
     header { padding: 14px 32px; }
@@ -63,53 +86,68 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="./">Casa Farofa</a>
-  <nav><a href="./">Início</a><a href="agendar.html" class="at">Pedir espaço</a><a href="sistema.html">Entrar</a><a href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">Sobre a Casa</a></nav>
+  <a class="logo" href="inicio.html">Casa Farofa</a>
+  <nav><a href="inicio.html">Início</a><a href="agendar.html" class="at">Agendamento</a><a href="sistema.html">Área dxs Produtores</a><a href="https://www.corporastreado.com/casafarofa" target="_blank" rel="noopener">Sobre a Casa</a></nav>
 </header>
 <main id="app">
 
+<h1 class="titulo">Agendamento Casa Farofa</h1>
 <div id="formulario">
   <aside class="lado">
   <div class="aviso"><b>Atenção:</b> a agenda da Casa muda a todo minuto. <b>O agendamento só vale depois da confirmação por e-mail da Casa Farofa.</b> Preencher esta página não reserva a sala.</div>
 
   <div class="card">
-    <b>Como funciona</b>
-    <p class="ajuda" style="margin:8px 0 0">1. Preencha esta página por completo.<br>
-    2. Ao enviar, geramos um e-mail para a Casa Farofa. É por esse e-mail que a conversa começa.<br>
-    3. Nossa equipe confere a agenda e responde por e-mail.<br>
-    4. O agendamento só está confirmado quando você receber o e-mail de confirmação da Casa Farofa.<br>
-    5. Solicitações sem resposta há mais de 7 dias corridos serão canceladas, e será preciso fazer um novo pedido.<br>
-    Toda a comunicação é por e-mail (casafarofa240@gmail.com). Não fazemos agendamentos, alterações ou cancelamentos por WhatsApp ou mensagem privada.</p>
+    <b>Passo a passo</b>
+    <ol class="guia">
+      <li>Diga quem é você.</li>
+      <li>Toque no dia no calendário.</li>
+      <li>Escolha a sala e o horário e toque em <b>Adicionar esta data</b>.</li>
+      <li>Quer mais dias? Repita os passos 2 e 3.</li>
+      <li>Preencha seus dados e os da atividade.</li>
+      <li>Aceite as regras e toque em <b>Enviar pedido</b>.</li>
+      <li>Espere o e-mail de confirmação da Casa Farofa.</li>
+    </ol>
+    <p class="ajuda">Pedidos sem resposta há mais de 7 dias corridos são cancelados. Toda a comunicação é por e-mail (casafarofa240@gmail.com), não por WhatsApp ou mensagem privada.</p>
   </div>
 
-  <div class="card valores">
-    <b>Salas e valores</b>
+  <details class="card valores" id="valores">
+    <summary>Salas e valores (toque para ver)</summary>
     <div><b>Sala 1 – Jibóia</b><br><small>11 x 12 m (≈ 132 m²)</small><br>R$ 60/hora</div>
     <div><b>Sala 2 – Samambaia</b><br><small>6,50 x 10 m (≈ 65 m²)</small><br>R$ 50/hora</div>
     <div><b>Sala 3 – Lambari</b><br><small>5,30 x 12,60 m (≈ 67 m²)</small><br>R$ 50/hora</div>
     <div><b>Teatro da Vertigem</b><br><small>15,23 x 11,83 m (área cênica de uso: 12 x 7,5 m)</small><br>R$ 50/hora para ensaios sem uso de equipamentos de som e luz<br>R$ 70/hora para ensaios com uso de equipamentos de som e luz<br>R$ 500,00 a diária para apresentações</div>
     <div><b>Terraço</b><br>R$ 150/hora para eventos de pequeno porte como lançamentos de livro, bate-papos, encontros. Para festas e apresentações, fazer orçamento.</div>
     <p class="ajuda" style="margin-bottom:0">Todas as salas têm caixa de som. Cancelamento gratuito até 72h antes. Pagamento via Pix no dia seguinte ao evento.<br><a href="https://drive.google.com/file/d/1AlhtKRflAUU_tpTkbYVqPrhbKyM4Jofb/view?usp=sharing" target="_blank" rel="noopener">Conheça os espaços da Casa Farofa</a></p>
-  </div>
+  </details>
 
   </aside>
   <div class="passos">
-  <h2>1. Quem é você?</h2>
+  <section class="card">
+  <h2><i class="num">1</i>Quem é você?</h2>
   <div class="quem">
     <button type="button" id="q-produtor" onclick="quem('produtor')">Produtor(a) da Corpo Rastreado<small>área da equipe · pede login</small></button>
     <button type="button" id="q-externo" onclick="quem('externo')">Não sou da Corpo Rastreado<small>mas quero usar um espaço na Casa Farofa</small></button>
   </div>
-  <div id="restrito" class="aviso oculto"><b>Área da equipe da Corpo Rastreado.</b> Para pedir espaço como produtor(a), entre antes com o seu link pessoal.<br><br><a class="pri" style="display:inline-block;width:auto;text-decoration:none" href="sistema.html">Entrar</a></div>
-  <div>
-  </div>
+  <div id="restrito" class="aviso oculto"><b>Área da equipe da Corpo Rastreado.</b> Para pedir espaço como produtor(a), entre antes com o seu link pessoal.<br><br><a class="pri" style="display:inline-block;width:auto;text-decoration:none" href="sistema.html">Entrar na Área dxs Produtores</a></div>
+  </section>
 
   <div id="passo2" class="oculto">
-    <h2>2. Datas e espaços</h2>
-    <p class="ajuda">Funcionamos das 9h às 22h (som alto até 21h30). O tempo pedido deve cobrir montagem + atividade + desmontagem (mínimo 2 horas).</p>
-    <div class="leg"><span class="v">Vermelho = ocupado</span><span class="a">Amarelo = livre</span></div>
-    <div class="card">
-      <label for="dia">Escolha o dia</label>
-      <input type="date" id="dia" onchange="carregarDia()">
+    <section class="card" id="bloco-cal">
+      <h2><i class="num">2</i>Toque no dia</h2>
+      <div class="cal-topo">
+        <button type="button" class="sec" id="mes-ant" onclick="mudarMes(-1)" aria-label="Mês anterior">&#9664;</button>
+        <strong id="mes-nome" aria-live="polite"></strong>
+        <button type="button" class="sec" onclick="mudarMes(1)" aria-label="Próximo mês">&#9654;</button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="leg-cal"><span class="l">Tem horário</span><span class="c">Lotado</span><span class="s">Escolhido</span></div>
+      <input type="hidden" id="dia">
+    </section>
+
+    <section class="card oculto" id="bloco-sala">
+      <h2><i class="num">3</i>Escolha a sala e o horário</h2>
+      <p class="ajuda"><b id="dia-nome"></b><br>Das 9h às 22h (som alto até 21h30). Conte montagem e desmontagem. Mínimo de 2 horas.</p>
+      <div class="leg"><span class="v">Vermelho = ocupado</span><span class="a">Amarelo = livre</span></div>
       <div id="espacos"></div>
       <div id="sel" class="oculto">
         <div class="par">
@@ -119,24 +157,30 @@
         <button type="button" class="pri" onclick="adicionar()">Adicionar esta data</button>
       </div>
       <div id="erro-data" class="erro oculto"></div>
-    </div>
+    </section>
 
-    <div class="card" id="lista-card">
+    <section class="card" id="lista-card">
       <b>Datas do seu pedido</b>
+      <p id="feito" class="ok oculto" role="status"></p>
       <div id="lista"><p class="ajuda">Nenhuma data adicionada ainda.</p></div>
-    </div>
+      <div id="depois" class="oculto">
+        <button type="button" class="sec grande" onclick="irPara('bloco-cal')">+ Adicionar outra data</button>
+        <button type="button" class="pri" onclick="irPara('passo3')">Continuar para meus dados</button>
+      </div>
+    </section>
   </div>
 
   <div id="passo3" class="oculto">
-    <h2>3. Seus dados</h2>
-    <div class="card">
+    <section class="card">
+      <h2><i class="num">4</i>Seus dados</h2>
       <label for="nome">Nome completo</label><input id="nome" autocomplete="name">
       <label for="email">E-mail</label><input id="email" type="email" autocomplete="email">
       <div id="bl-whats"><label for="whatsapp">WhatsApp (com DDD)</label><input id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 91234-5678"></div>
       <label for="projeto">Nome do projeto, companhia ou evento</label><input id="projeto">
-    </div>
+    </section>
 
-    <div class="card">
+    <section class="card">
+      <h2><i class="num">5</i>Sobre a atividade</h2>
       <label for="formato">Formato da atividade</label>
       <select id="formato" onchange="atualizar()"></select>
       <div id="bl-formato-outro" class="oculto"><label for="formatoOutro">Qual? (em poucas palavras)</label><input id="formatoOutro"></div>
@@ -152,9 +196,10 @@
 
       <label>Quer divulgar na agenda da Casa Farofa no nosso instagram?</label>
       <div class="opcoes" id="o-divulgar"></div>
-    </div>
+    </section>
 
-    <div class="card">
+    <section class="card">
+      <h2><i class="num">6</i>Equipamentos</h2>
       <label>O que vocês precisam de equipamento? (marque tudo que precisa)</label>
       <div class="opcoes" id="o-tecnico"></div>
       <label for="tecnicoOutro">Precisa de mais alguma coisa técnica? (opcional)</label><input id="tecnicoOutro">
@@ -164,9 +209,11 @@
         <input id="riderLink" type="url" inputmode="url" placeholder="https://">
         <p class="ajuda" style="margin:4px 0 0">Ainda não tem? Deixe em branco e responda o e-mail de confirmação com o arquivo.</p>
       </div>
-    </div>
+    </section>
 
-    <div class="card" id="bl-externo">
+    <section class="card">
+      <h2><i class="num">7</i>Pagamento e detalhes</h2>
+      <div id="bl-externo">
       <label>Vai ter comida, bebida, uso da cozinha/bar ou precisa de limpeza ou segurança extra?</label>
       <div class="opcoes" id="o-extra"></div>
       <div id="bl-extra-itens" class="oculto sub"><label>O que vai ter? (marque)</label><div class="opcoes" id="o-extraItens"></div></div>
@@ -179,20 +226,19 @@
       <div id="bl-cond-texto" class="oculto sub"><label for="condTexto">Conte o que seu projeto precisa e o que consegue oferecer à Casa em troca</label><textarea id="condTexto"></textarea></div>
     </div>
 
-    <div class="card">
       <label>Se esse dia, horário ou espaço não estiver livre, o que você aceita?</label>
       <div class="opcoes" id="o-alt"></div>
       <label for="obs">Quer avisar mais alguma coisa? (opcional)</label><textarea id="obs"></textarea>
       <input class="isca" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    </div>
+    </section>
 
-    <h2>4. Regras</h2>
-    <div class="card regras">
-      <p class="ajuda" style="margin-top:0">Marque cada regra para confirmar que leu e aceita:</p>
+    <section class="card regras">
+      <h2><i class="num">8</i>Regras e envio</h2>
+    <p class="ajuda">Marque cada regra para confirmar que leu e aceita:</p>
       <div class="opcoes" id="o-regras"></div>
-    </div>
     <div id="erro-envio" class="erro oculto"></div>
     <button type="button" class="pri" id="enviar" onclick="enviar()">Enviar pedido</button>
+    </section>
   </div>
   </div>
 </div>
@@ -242,7 +288,58 @@ function quemOk(t) {
   $('q-externo').className = t === 'externo' ? 'on' : '';
   mostrar('passo2', true); mostrar('passo3', true);
   mostrar('bl-whats', t === 'externo'); mostrar('bl-externo', t === 'externo'); aplicarTipo(); atualizar();
-  var d = $('dia'); d.min = hojeIso(); if (!d.value) d.value = '';
+  abrirMes();
+}
+
+var MES = hojeIso().slice(0, 7);
+var NOMES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+var SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+function irPara(id) { $(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function buscarMes(iso) {
+  var m = mesDe(iso);
+  if (DISP[m.de]) return Promise.resolve(DISP[m.de]);
+  return chamar('pub_disp', m).then(function (r) { DISP[m.de] = r; return r; });
+}
+function mudarMes(n) {
+  var p = MES.split('-'), d = new Date(Number(p[0]), Number(p[1]) - 1 + n, 1);
+  var novo = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+  if (novo < hojeIso().slice(0, 7)) return;
+  MES = novo; abrirMes();
+}
+function abrirMes() {
+  var pedido = MES;
+  pintarCal(null);
+  buscarMes(MES + '-01').then(function (r) {
+    if (pedido !== MES) return;
+    ESP = r.espacos; ABRE = r.abre; FECHA = r.fecha; MINIMO = r.minimo; pintarCal(r);
+  }).catch(function (e) {
+    if (pedido !== MES) return;
+    $('cal').innerHTML = '<div class="erro cal-erro">' + esc(e.message) + '<br><button type="button" class="sec" onclick="abrirMes()">Tentar de novo</button></div>';
+  });
+}
+function pintarCal(r) {
+  var p = MES.split('-'), a = Number(p[0]), m = Number(p[1]);
+  var ini = new Date(a, m - 1, 1).getDay(), total = new Date(a, m, 0).getDate(), hoje = hojeIso();
+  $('mes-nome').textContent = NOMES[m - 1] + ' ' + a;
+  $('mes-ant').disabled = MES <= hoje.slice(0, 7);
+  var h = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(function (s) { return '<span class="sem">' + s + '</span>'; }).join('');
+  for (var i = 0; i < ini; i++) h += '<span></span>';
+  for (var d = 1; d <= total; d++) {
+    var iso = MES + '-' + ('0' + d).slice(-2), passado = iso < hoje, cls = 'dia', txt = '';
+    if (passado || !r) cls += ' off';
+    else if (!r.espacos.some(function (e) { return livres(iso, e.id).length; })) { cls += ' cheio'; txt = ', lotado'; }
+    else { cls += ' livre'; txt = ', tem horário'; }
+    var meu = DATAS.some(function (x) { return x.data === iso; });
+    if ($('dia').value === iso) cls += ' sel';
+    h += '<button type="button" class="' + cls + '"' + (cls.indexOf('livre') < 0 ? ' disabled' : '') + ' aria-label="' + d + ' de ' + NOMES[m - 1] + txt + '" onclick="tocarDia(\'' + iso + '\')">' + d + (meu ? '<small>✓</small>' : '') + '</button>';
+  }
+  $('cal').innerHTML = h;
+}
+function tocarDia(iso) {
+  $('dia').value = iso; mostrar('feito', false);
+  var p = iso.split('-');
+  $('dia-nome').textContent = SEMANA[new Date(p[0], p[1] - 1, p[2]).getDay()] + ', ' + br(iso);
+  mostrar('bloco-sala', true); pintarCal(DISP[mesDe(iso).de]); carregarDia(); irPara('bloco-sala');
 }
 
 function mesDe(iso) { var p = iso.split('-'), ult = new Date(Number(p[0]), Number(p[1]), 0).getDate(); return { de: p[0] + '-' + p[1] + '-01', ate: p[0] + '-' + p[1] + '-' + ('0' + ult).slice(-2) }; }
@@ -307,12 +404,16 @@ function adicionar() {
   DATAS.push({ data: dia, sala: SALA, ini: hh(ini), fim: hh(fim), nome: nome });
   DATAS.sort(function (a, b) { return (a.data + a.ini) < (b.data + b.ini) ? -1 : 1; });
   mostrar('erro-data', false); listar();
+  SALA = ''; mostrar('sel', false); mostrar('bloco-sala', false); $('dia').value = ''; abrirMes();
+  $('feito').textContent = 'Pronto! Data adicionada: ' + br(dia) + '. Quer mais dias? Toque em "Adicionar outra data".';
+  mostrar('feito', true); irPara('lista-card');
 }
 
-function remover(i) { DATAS.splice(i, 1); listar(); }
+function remover(i) { DATAS.splice(i, 1); mostrar('feito', false); listar(); abrirMes(); }
 function listar() {
+  mostrar('depois', DATAS.length > 0);
   $('lista').innerHTML = DATAS.length ? DATAS.map(function (x, i) {
-    return '<div class="item"><span>' + br(x.data) + ' · ' + x.ini + '–' + x.fim + ' · ' + esc(x.nome) + '</span><button type="button" class="sec" onclick="remover(' + i + ')">Remover</button></div>';
+    return '<div class="item"><span><i class="num">' + (i + 1) + '</i>' + br(x.data) + ' · ' + x.ini + '–' + x.fim + ' · ' + esc(x.nome) + '</span><button type="button" class="sec" onclick="remover(' + i + ')">Remover</button></div>';
   }).join('') : '<p class="ajuda">Nenhuma data adicionada ainda.</p>';
 }
 
@@ -407,9 +508,10 @@ function enviar() {
   chamar('pub_pedido', d).then(function () {
     $('formulario').className = 'oculto';
     $('pronto').innerHTML = '<b>Pedido enviado!</b><br>Enviamos uma cópia para ' + esc(d.email) + '. Atenção: o horário <b>ainda não está confirmado</b>. A equipe confere a agenda e responde por e-mail. Para continuar a conversa, responda a esse e-mail.';   mostrar('pronto', true); window.scrollTo(0, 0);
-  }).catch(function (e) { $('enviar').disabled = false; $('erro-envio').textContent = e.message; mostrar('erro-envio', true); DISP = {}; if ($('dia').value) carregarDia(); });
+  }).catch(function (e) { $('enviar').disabled = false; $('erro-envio').textContent = e.message; mostrar('erro-envio', true); DISP = {}; abrirMes(); if ($('dia').value) carregarDia(); });
 }
 montar();
+if (window.matchMedia('(min-width: 980px)').matches) $('valores').open = true;
 </script>
 </body>
 </html>
