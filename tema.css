@@ -57,3 +57,12 @@ header nav a{font-family:'Barlow Condensed',Arial Narrow,sans-serif !important;f
 .pri::after,.cartao.dest h3::after,.cartao h3::after{content:' >>>';font-weight:800;letter-spacing:-.12em;margin-left:.3em}
 .cartao h3,.cartao b{font-family:'Outfit',Arial,sans-serif;font-weight:800;letter-spacing:-.03em;text-transform:none}
 footer{font-style:italic}
+
+/* ===== Fundo, tamanho e profundidade ===== */
+html body{background:#f6fc06 url('https://static.wixstatic.com/media/4c8748_8257f3c2578f412a8b171e9c79a2cb20~mv2.jpg') center top / 1100px auto repeat !important}
+main{background:#fff;border:2px solid #000;border-radius:16px}
+.cartao,.caixa,.aviso,.card,.lado>*,main,footer,.faixa-img .caixa{box-shadow:0 10px 28px rgba(0,0,0,.30),0 3px 8px rgba(0,0,0,.22) !important}
+header{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+header span{color:#000;font-size:14px;opacity:.75;margin-left:14px}
+.voltar-site{display:inline-block;margin:0 0 12px;padding:8px 16px;border:2px solid #000;border-radius:999px;background:#f6fc06;color:#000;font-weight:700;text-decoration:none;font-size:15px}
+@media (min-width:980px){body{zoom:1.22}}
