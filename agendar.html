@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Farofa – Pedir espaço</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #faf8f5; color: #222; }
+  header { background: #3b2a20; color: #fff; padding: 12px 16px; }
+  header b { font-size: 17px; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 80px; }
+  h2 { font-size: 18px; margin: 22px 0 6px; }
+  p.ajuda { color: #666; font-size: 14px; margin: 4px 0 10px; line-height: 1.4; }
+  .card { background: #fff; border: 1px solid #e3ddd5; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .quem { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quem button, .esp { background: #fff; border: 2px solid #d9cfc3; border-radius: 10px; padding: 12px; font-size: 15px; cursor: pointer; text-align: left; }
+  .quem button.on, .esp.on { border-color: #8a3b12; background: #fdf1ea; }
+  .quem small { display: block; color: #777; font-size: 12px; margin-top: 4px; }
+  label { display: block; font-size: 13px; color: #555; margin: 12px 0 4px; }
+  input, select, textarea { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #cfc6bb; border-radius: 8px; background: #fff; }
+  textarea { min-height: 70px; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .esp { width: 100%; margin-top: 8px; }
+  .esp b { display: block; margin-bottom: 6px; }
+  .barra { position: relative; height: 14px; background: #d7efdc; border-radius: 7px; overflow: hidden; }
+  .barra i { position: absolute; top: 0; bottom: 0; background: #d98a7a; }
+  .livre { font-size: 12px; color: #444; margin-top: 5px; }
+  .horas { display: flex; justify-content: space-between; font-size: 10px; color: #888; margin-top: 2px; }
+  .pri { background: #8a3b12; color: #fff; border: 0; border-radius: 8px; padding: 13px 16px; font-size: 16px; cursor: pointer; width: 100%; margin-top: 14px; }
+  .pri[disabled] { opacity: .5; }
+  .sec { background: #fff; color: #8a3b12; border: 1px solid #8a3b12; border-radius: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+  .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #eee; font-size: 14px; }
+  .item:first-child { border-top: 0; }
+  .erro { background: #fdecea; color: #a11; border-radius: 8px; padding: 10px; font-size: 14px; margin-top: 10px; white-space: pre-line; }
+  .ok { background: #e6f4ea; color: #1c6b34; border-radius: 10px; padding: 16px; font-size: 15px; line-height: 1.5; }
+  .regras { font-size: 14px; line-height: 1.5; }
+  .oculto { display: none; }
+  .opcoes label { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #222; margin: 6px 0; padding: 8px 10px; border: 1px solid #e3ddd5; border-radius: 8px; }
+  .opcoes input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; }
+  .sub { margin-left: 6px; padding-left: 12px; border-left: 3px solid #e3c9b8; }
+  .isca { position: absolute; left: -9999px; }
+  #carga { position: fixed; inset: 0; background: rgba(255,255,255,.7); display: none; align-items: center; justify-content: center; font-size: 17px; }
+</style>
+</head>
+<body>
+<header><b>Casa Farofa</b> &nbsp;·&nbsp; Pedir espaço</header>
+<main id="app">
+
+<div id="formulario">
+  <p class="ajuda">Veja os horários livres, escolha o espaço de cada data e envie o pedido. <b>O pedido só é confirmado quando você receber o e-mail de confirmação da Casa Farofa.</b></p>
+
+  <h2>1. Quem é você?</h2>
+  <div class="quem">
+    <button type="button" id="q-produtor" onclick="quem('produtor')">Produtor(a) da Corpo Rastreado</button>
+    <button type="button" id="q-externo" onclick="quem('externo')">Projeto de fora<small>quero alugar um espaço</small></button>
+  </div>
+
+  <div id="passo2" class="oculto">
+    <h2>2. Datas e espaços</h2>
+    <p class="ajuda">Funcionamos das 9h às 22h (som alto até 21h30). O tempo pedido deve cobrir montagem + atividade + desmontagem (mínimo 2 horas). Verde = livre, rosa = ocupado. Já reservamos um tempo da casa antes de cada uso para a limpeza, então ele aparece como ocupado.</p>
+    <div class="card">
+      <label for="dia">Escolha o dia</label>
+      <input type="date" id="dia" onchange="carregarDia()">
+      <div id="espacos"></div>
+      <div id="sel" class="oculto">
+        <div class="par">
+          <div><label for="ini">Chegada (início)</label><select id="ini"></select></div>
+          <div><label for="fim">Saída (fim)</label><select id="fim"></select></div>
+        </div>
+        <button type="button" class="pri" onclick="adicionar()">Adicionar esta data</button>
+      </div>
+      <div id="erro-data" class="erro oculto"></div>
+    </div>
+
+    <div class="card" id="lista-card">
+      <b>Datas do seu pedido</b>
+      <div id="lista"><p class="ajuda">Nenhuma data adicionada ainda.</p></div>
+    </div>
+  </div>
+
+  <div id="passo3" class="oculto">
+    <h2>3. Seus dados</h2>
+    <div class="card">
+      <label for="nome">Nome completo</label><input id="nome" autocomplete="name">
+      <label for="email">E-mail</label><input id="email" type="email" autocomplete="email">
+      <div id="bl-whats"><label for="whatsapp">WhatsApp (com DDD)</label><input id="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 91234-5678"></div>
+      <label for="projeto">Nome do projeto, companhia ou evento</label><input id="projeto">
+    </div>
+
+    <div class="card">
+      <label for="formato">Formato da atividade</label>
+      <select id="formato" onchange="atualizar()"></select>
+      <div id="bl-formato-outro" class="oculto"><label for="formatoOutro">Qual? (em poucas palavras)</label><input id="formatoOutro"></div>
+      <label for="pessoas">Quantas pessoas, mais ou menos?</label><select id="pessoas"></select>
+
+      <label>Vai ter ingresso ou entrada paga?</label>
+      <div class="opcoes" id="o-ingresso"></div>
+      <div id="bl-ingresso" class="oculto sub">
+        <label for="ingValor">Valor do ingresso (R$)</label><input id="ingValor" type="number" min="1" step="0.01" inputmode="decimal">
+        <label for="ingOnde">Onde vende?</label><select id="ingOnde" onchange="atualizar()"></select>
+        <div id="bl-ingonde-outro" class="oculto"><label for="ingOndeOutro">Onde?</label><input id="ingOndeOutro"></div>
+      </div>
+
+      <label>Quer divulgar na agenda da Casa Farofa?</label>
+      <div class="opcoes" id="o-divulgar"></div>
+    </div>
+
+    <div class="card">
+      <label>O que vocês precisam de equipamento? (marque tudo que precisa)</label>
+      <div class="opcoes" id="o-tecnico"></div>
+      <label for="tecnicoOutro">Precisa de mais alguma coisa técnica? (opcional)</label><input id="tecnicoOutro">
+
+      <div id="bl-rider">
+        <label>Tem rider ou ficha técnica?</label>
+        <div class="opcoes" id="o-rider"></div>
+        <div id="bl-rider-link" class="oculto sub"><label for="riderLink">Cole o link (Drive ou Dropbox)</label><input id="riderLink" type="url" inputmode="url" placeholder="https://"></div>
+      </div>
+    </div>
+
+    <div class="card" id="bl-externo">
+      <label>Vai ter comida, bebida, uso da cozinha/bar ou precisa de limpeza ou segurança extra?</label>
+      <div class="opcoes" id="o-extra"></div>
+      <div id="bl-extra-itens" class="oculto sub"><label>O que vai ter? (marque)</label><div class="opcoes" id="o-extraItens"></div></div>
+
+      <label>Forma de pagamento</label>
+      <div class="opcoes" id="o-pagamento"></div>
+
+      <label>Condições de pagamento</label>
+      <div class="opcoes" id="o-condicoes"></div>
+      <div id="bl-cond-texto" class="oculto sub"><label for="condTexto">Conte o que seu projeto precisa e o que consegue oferecer à Casa em troca</label><textarea id="condTexto"></textarea></div>
+    </div>
+
+    <div class="card">
+      <label>Se esse dia, horário ou espaço não estiver livre, o que você aceita?</label>
+      <div class="opcoes" id="o-alt"></div>
+      <label for="obs">Quer avisar mais alguma coisa? (opcional)</label><textarea id="obs"></textarea>
+      <input class="isca" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+
+    <h2>4. Regras</h2>
+    <div class="card regras">
+      <p class="ajuda" style="margin-top:0">Marque cada regra para confirmar que leu e aceita:</p>
+      <div class="opcoes" id="o-regras"></div>
+    </div>
+    <div id="erro-envio" class="erro oculto"></div>
+    <button type="button" class="pri" id="enviar" onclick="enviar()">Enviar pedido</button>
+  </div>
+</div>
+
+<div id="pronto" class="ok oculto"></div>
+</main>
+<div id="carga">Aguarde…</div>
+
+<script>
+var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyN_vXhUABylEUJQirHR4wLWDNbgrucCC77lrg0m7ryZe6ifNSQi_H2XCvINunoSy--NQ/exec';
+var TIPO = '', DISP = {}, ESP = [], ABRE = 540, FECHA = 1320, MINIMO = 120, SALA = '', DATAS = [];
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s === undefined || s === null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;'); }
+function hh(m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2); }
+function mm(s) { var p = String(s).split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+function br(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+function mostrar(id, on) { $(id).classList.toggle('oculto', !on); }
+function hojeIso() { var d = new Date(), o = d.getTimezoneOffset() * 60000; return new Date(d - o).toISOString().slice(0, 10); }
+
+function chamar(acao, d) {
+  $('carga').style.display = 'flex';
+  return fetch(EXEC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: acao, d: d }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) { $('carga').style.display = 'none'; if (r && r.erro) throw new Error(r.erro); return r.dados; })
+    .catch(function (e) { $('carga').style.display = 'none'; throw (e.message === 'Failed to fetch' ? new Error('Sem conexão. Tente de novo.') : e); });
+}
+
+function quem(t) {
+  TIPO = t;
+  $('q-produtor').className = t === 'produtor' ? 'on' : '';
+  $('q-externo').className = t === 'externo' ? 'on' : '';
+  mostrar('passo2', true); mostrar('passo3', true);
+  mostrar('bl-whats', t === 'externo'); mostrar('bl-externo', t === 'externo'); aplicarTipo(); atualizar();
+  var d = $('dia'); d.min = hojeIso(); if (!d.value) d.value = '';
+}
+
+function mesDe(iso) { var p = iso.split('-'), ult = new Date(Number(p[0]), Number(p[1]), 0).getDate(); return { de: p[0] + '-' + p[1] + '-01', ate: p[0] + '-' + p[1] + '-' + ('0' + ult).slice(-2) }; }
+
+function carregarDia() {
+  var dia = $('dia').value; mostrar('erro-data', false); SALA = ''; mostrar('sel', false);
+  if (!dia) { $('espacos').innerHTML = ''; return; }
+  if (dia < hojeIso()) { $('espacos').innerHTML = ''; erroData('Escolha uma data a partir de hoje.'); return; }
+  var m = mesDe(dia);
+  var pronto = DISP[m.de] ? Promise.resolve(DISP[m.de]) : chamar('pub_disp', m).then(function (r) { DISP[m.de] = r; return r; });
+  pronto.then(function (r) { ESP = r.espacos; ABRE = r.abre; FECHA = r.fecha; MINIMO = r.minimo; desenhar(dia, r); })
+    .catch(function (e) { erroData(e.message); });
+}
+
+function blocos(dia, sala) { var m = DISP[mesDe(dia).de]; var oc = (m && m.ocupado[dia] && m.ocupado[dia][sala]) || []; return oc; }
+function livres(dia, sala) {
+  var oc = blocos(dia, sala), cur = ABRE, out = [];
+  oc.forEach(function (b) { if (b[0] > cur) out.push([cur, Math.min(b[0], FECHA)]); cur = Math.max(cur, b[1]); });
+  if (cur < FECHA) out.push([cur, FECHA]);
+  return out.filter(function (l) { return l[1] - l[0] >= MINIMO; });
+}
+
+function desenhar(dia, r) {
+  var h = '';
+  ESP.forEach(function (e) {
+    var oc = blocos(dia, e.id), lv = livres(dia, e.id), tot = FECHA - ABRE;
+    var segs = oc.map(function (b) {
+      var a = Math.max(b[0], ABRE), z = Math.min(b[1], FECHA);
+      return z > a ? '<i style="left:' + ((a - ABRE) / tot * 100) + '%;width:' + ((z - a) / tot * 100) + '%"></i>' : '';
+    }).join('');
+    h += '<button type="button" class="esp' + (SALA === e.id ? ' on' : '') + '" onclick="escolher(\'' + e.id + '\')"><b>' + esc(e.nome) + '</b>' +
+      '<div class="barra">' + segs + '</div><div class="horas"><span>9h</span><span>12h</span><span>15h</span><span>18h</span><span>22h</span></div>' +
+      '<div class="livre">' + (lv.length ? 'Livre: ' + lv.map(function (l) { return hh(l[0]) + '–' + hh(l[1]); }).join(' · ') : 'Sem horário de 2h livre neste dia') + '</div></button>';
+  });
+  $('espacos').innerHTML = h;
+}
+
+function opcoes(sel, de, ate, atual) {
+  var h = ''; for (var m = de; m <= ate; m += 30) h += '<option value="' + hh(m) + '"' + (m === atual ? ' selected' : '') + '>' + hh(m) + '</option>';
+  sel.innerHTML = h;
+}
+
+function escolher(id) {
+  var dia = $('dia').value, lv = livres(dia, id);
+  if (!lv.length) { erroData('Este espaço não tem 2 horas livres neste dia. Escolha outro espaço ou outro dia.'); return; }
+  SALA = id; mostrar('erro-data', false); desenhar(dia, null);
+  var ini = lv[0][0]; opcoes($('ini'), ABRE, FECHA - 30, ini); opcoes($('fim'), ABRE + 30, FECHA, Math.min(ini + MINIMO, lv[0][1]));
+  mostrar('sel', true);
+}
+
+function erroData(t) { $('erro-data').textContent = t; mostrar('erro-data', true); }
+
+function adicionar() {
+  var dia = $('dia').value, ini = mm($('ini').value), fim = mm($('fim').value), nome = (ESP.filter(function (e) { return e.id === SALA; })[0] || {}).nome;
+  if (!dia || !SALA) { erroData('Escolha o dia e o espaço.'); return; }
+  if (ini < ABRE || fim > FECHA) { erroData('A casa funciona das 9h às 22h.'); return; }
+  if (fim - ini < MINIMO) { erroData('Mínimo de 2 horas, incluindo montagem e desmontagem.'); return; }
+  var oc = blocos(dia, SALA);
+  for (var i = 0; i < oc.length; i++) if (ini < oc[i][1] && fim > oc[i][0]) { erroData('Esse horário está ocupado neste espaço. Veja os horários livres acima.'); return; }
+  for (var j = 0; j < DATAS.length; j++) { var x = DATAS[j]; if (x.data === dia && x.sala === SALA && ini < mm(x.fim) && fim > mm(x.ini)) { erroData('Você já adicionou um horário que sobrepõe este.'); return; } }
+  if (DATAS.length >= 10) { erroData('No máximo 10 datas por pedido.'); return; }
+  DATAS.push({ data: dia, sala: SALA, ini: hh(ini), fim: hh(fim), nome: nome });
+  DATAS.sort(function (a, b) { return (a.data + a.ini) < (b.data + b.ini) ? -1 : 1; });
+  mostrar('erro-data', false); listar();
+}
+
+function remover(i) { DATAS.splice(i, 1); listar(); }
+function listar() {
+  $('lista').innerHTML = DATAS.length ? DATAS.map(function (x, i) {
+    return '<div class="item"><span>' + br(x.data) + ' · ' + x.ini + '–' + x.fim + ' · ' + esc(x.nome) + '</span><button type="button" class="sec" onclick="remover(' + i + ')">Remover</button></div>';
+  }).join('') : '<p class="ajuda">Nenhuma data adicionada ainda.</p>';
+}
+
+var REGRAS = ['Cancelamento gratuito até 72h antes do horário reservado. Cancelamentos em cima da hora são cobrados.', 'Pagamento por Pix no dia seguinte ao uso ou débito no dia.', 'Som alto só até 21h30.', 'O técnico da Casa não é responsável pela operação durante a minha atividade. Se eu precisar de operador, trago o meu próprio técnico.'];
+var L = {
+  formato: ['Ensaio fechado (só a equipe)', 'Ensaio técnico (testar luz, som, montagem)', 'Ensaio aberto / convidados', 'Apresentação ou evento com público', 'Oficina / aula'],
+  pessoas: ['Até 10', '11 a 30', '31 a 60', '61 a 100', 'Mais de 100'],
+  sn: ['Não', 'Sim'],
+  onde: ['Sympla', 'Na porta', 'Instagram ou WhatsApp', 'Outro'],
+  divulgar: ['Sim', 'Não', 'Quero conversar sobre isso'],
+  tecnico: ['Caixa de som', 'Microfone', 'Projetor', 'Refletores/iluminação', 'Mesa de som', 'Mesa de luz', 'Mesas', 'Cadeiras', 'Nenhuma'],
+  extra: ['Bar próprio ou venda de bebida', 'Comida ou catering', 'Uso da cozinha ou pia', 'DJ ou som próprio', 'Limpeza extra', 'Segurança extra'],
+  pagamento: ['Pix no dia seguinte ao uso', 'Débito no dia'],
+  condicoes: ['Vou pagar o valor da tabela', 'Preciso conversar sobre as condições'],
+  alt: ['Outra sala no mesmo dia e horário', 'Outro dia, na mesma sala', 'Outra sala e outro dia', 'Só essa data (me avisem se não der)']
+};
+function radios(id, lista) { $(id).innerHTML = lista.map(function (o) { return '<label><input type="radio" name="' + id + '" value="' + esc(o) + '" onchange="atualizar()"><span>' + esc(o) + '</span></label>'; }).join(''); }
+function checks(id, lista) { $(id).innerHTML = lista.map(function (o) { return '<label><input type="checkbox" name="' + id + '" value="' + esc(o) + '" onchange="atualizar(this)"><span>' + esc(o) + '</span></label>'; }).join(''); }
+function selecao(id, lista) { $(id).innerHTML = '<option value="">Escolha…</option>' + lista.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join(''); }
+function val(id) { var r = document.querySelector('input[name="' + id + '"]:checked'); return r ? r.value : ''; }
+function marcados(id) { return [].slice.call(document.querySelectorAll('input[name="' + id + '"]:checked')).map(function (x) { return x.value; }); }
+function montar() {
+  selecao('formato', L.formato); selecao('pessoas', L.pessoas); selecao('ingOnde', L.onde);
+  radios('o-ingresso', L.sn); radios('o-divulgar', L.divulgar); checks('o-tecnico', L.tecnico); radios('o-rider', L.sn);
+  checks('o-regras', REGRAS); radios('o-extra', L.sn); checks('o-extraItens', L.extra); radios('o-pagamento', L.pagamento); radios('o-condicoes', L.condicoes); radios('o-alt', L.alt);
+}
+function atualizar(el) {
+  // "Nenhuma" desmarca o resto, e qualquer item desmarca "Nenhuma"
+  if (el && el.name === 'o-tecnico') {
+    [].slice.call(document.querySelectorAll('input[name="o-tecnico"]')).forEach(function (x) { if (el.value === 'Nenhuma' ? x !== el : x.value === 'Nenhuma') { if (el.checked) x.checked = false; } });
+  }
+  mostrar('bl-formato-outro', false);
+  mostrar('bl-ingresso', val('o-ingresso') === 'Sim');
+  mostrar('bl-ingonde-outro', val('o-ingresso') === 'Sim' && $('ingOnde').value === 'Outro');
+  mostrar('bl-rider-link', val('o-rider') === 'Sim');
+  mostrar('bl-extra-itens', val('o-extra') === 'Sim');
+  mostrar('bl-cond-texto', val('o-condicoes') === L.condicoes[1]);
+}
+function formatosDoTipo() { return TIPO === 'produtor' ? L.formato.concat(['Outro']) : L.formato.concat(['Festa']); }
+function aplicarTipo() {
+  selecao('formato', formatosDoTipo());
+  $('formato').onchange = function () { mostrar('bl-formato-outro', $('formato').value === 'Outro'); };
+}
+var LIXO = /^(n[aã]o|nada|nenhum[a]?|sem|-+|\.+|x+|a+|teste|asdf+|\?+|sim|ok|n\/a|na)$/i;
+function textoBom(t, min) { t = String(t || '').trim(); return t.length >= min && !LIXO.test(t) && /[a-zA-ZÀ-ÿ0-9]/.test(t); }
+
+function validar() {
+  var v = function (id) { return $(id).value.trim(); }, f = [];
+  if (!DATAS.length) f.push('Adicione pelo menos uma data e espaço.');
+  var nome = v('nome'); if (nome.split(/\s+/).length < 2 || !textoBom(nome, 5)) f.push('Informe seu nome completo (nome e sobrenome).');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('email'))) f.push('Informe um e-mail válido.');
+  if (TIPO === 'externo') { var tel = v('whatsapp').replace(/\D/g, ''); if (tel.length < 10 || tel.length > 11) f.push('Informe o WhatsApp com DDD (10 ou 11 números).'); }
+  if (!textoBom(v('projeto'), 3)) f.push('Informe o nome do projeto ou evento.');
+  if (!$('formato').value) f.push('Escolha o formato da atividade.');
+  if ($('formato').value === 'Outro' && !textoBom(v('formatoOutro'), 4)) f.push('Conte qual é o formato da atividade.');
+  if (!$('pessoas').value) f.push('Escolha quantas pessoas.');
+  if (!val('o-ingresso')) f.push('Diga se vai ter ingresso.');
+  if (val('o-ingresso') === 'Sim') {
+    if (!(Number(v('ingValor')) > 0)) f.push('Informe o valor do ingresso.');
+    if (!$('ingOnde').value) f.push('Escolha onde vende o ingresso.');
+    if ($('ingOnde').value === 'Outro' && !textoBom(v('ingOndeOutro'), 3)) f.push('Conte onde vende o ingresso.');
+  }
+  if (!val('o-divulgar')) f.push('Diga se quer divulgar na agenda.');
+  if (!marcados('o-tecnico').length) f.push('Marque o que precisa de equipamento (ou "Nenhuma").');
+  if (!val('o-rider')) f.push('Diga se tem rider ou ficha técnica.');
+  if (val('o-rider') === 'Sim' && !/^https?:\/\/\S+\.\S+/.test(v('riderLink'))) f.push('Cole o link do rider (começa com https://).');
+  if (TIPO === 'externo') {
+    if (!val('o-extra')) f.push('Diga se vai ter comida, bebida, cozinha ou limpeza extra.');
+    if (val('o-extra') === 'Sim' && !marcados('o-extraItens').length) f.push('Marque o que vai ter de comida, bebida ou limpeza extra.');
+    if (!val('o-pagamento')) f.push('Escolha a forma de pagamento.');
+    if (!val('o-condicoes')) f.push('Escolha as condições de pagamento.');
+    if (val('o-condicoes') === L.condicoes[1] && !textoBom(v('condTexto'), 20)) f.push('Conte o que seu projeto precisa e o que pode oferecer (pelo menos uma frase).');
+  }
+  if (!val('o-alt')) f.push('Escolha o que aceita se a data não estiver livre.');
+  if (marcados('o-regras').length < REGRAS.length) f.push('Marque todas as regras para enviar (' + marcados('o-regras').length + ' de ' + REGRAS.length + ').');
+  return f;
+}
+
+function enviar() {
+  var v = function (id) { return $(id).value.trim(); };
+  var f = validar();
+  if (f.length) { $('erro-envio').textContent = f.join('\n'); mostrar('erro-envio', true); $('erro-envio').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  mostrar('erro-envio', false); $('enviar').disabled = true;
+  var d = {
+    tipo: TIPO, aceites: marcados('o-regras'), site: v('site'),
+    datas: DATAS.map(function (x) { return { data: x.data, sala: x.sala, ini: x.ini, fim: x.fim }; }),
+    nome: v('nome'), email: v('email'), whatsapp: v('whatsapp'), projeto: v('projeto'),
+    formato: $('formato').value, formatoOutro: v('formatoOutro'), pessoas: $('pessoas').value,
+    ingresso: val('o-ingresso'), ingValor: v('ingValor'), ingOnde: $('ingOnde').value, ingOndeOutro: v('ingOndeOutro'),
+    divulgar: val('o-divulgar'), tecnico: marcados('o-tecnico'), tecnicoOutro: v('tecnicoOutro'),
+    rider: val('o-rider') === 'Sim' ? v('riderLink') : '', extra: val('o-extra'), extraItens: marcados('o-extraItens'),
+    pagamento: val('o-pagamento'), condicoes: val('o-condicoes'), condTexto: v('condTexto'), alternativa: val('o-alt'), obs: v('obs')
+  };
+  chamar('pub_pedido', d).then(function () {
+    $('formulario').className = 'oculto';
+    $('pronto').innerHTML = '<b>Pedido enviado!</b><br>Enviamos uma cópia para ' + esc(d.email) + '. Atenção: o horário <b>ainda não está confirmado</b>. A equipe confere a agenda e responde por e-mail. Para continuar a conversa, responda a esse e-mail.';
+    mostrar('pronto', true); window.scrollTo(0, 0);
+  }).catch(function (e) { $('enviar').disabled = false; $('erro-envio').textContent = e.message; mostrar('erro-envio', true); DISP = {}; if ($('dia').value) carregarDia(); });
+}
+montar();
+</script>
+</body>
+</html>
