@@ -1,5 +1,87 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Casa Farofa - Gastos</title></head><body style="font-family:Arial,sans-serif;padding:24px;color:#555">Carregando...<script>
-var EXEC = 'https://script.google.com/macros/s/AKfycbyN_vXhUABylEUJQirHR4wLWDNbgrucCC77lrg0m7ryZe6ifNSQi_H2XCvINunoSy--NQ/exec';
-function abrir(h) { document.open(); document.write(h); document.close(); var m = document.createElement('meta'); m.name = 'viewport'; m.content = 'width=device-width, initial-scale=1'; document.head.appendChild(m); document.title = 'Casa Farofa - Gastos'; }
-fetch(EXEC).then(function (r) { return r.json(); }).then(function (j) { abrir(j.html); }).catch(function () { document.body.textContent = 'Sem conexao. Recarregue a pagina.'; });
-</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Farofa</title>
+<script>
+  // Links antigos do sistema interno (com ?t=...) continuam funcionando
+  if (/[?&]t=/.test(location.search)) location.replace('sistema.html' + location.search);
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, sans-serif; background: #faf8f5; color: #222; line-height: 1.5; }
+  header { background: #3b2a20; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  header b { font-size: 18px; }
+  header a.entrar { color: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 8px; padding: 8px 14px; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 60px; }
+  .topo { padding: 8px 0 20px; }
+  h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.2; }
+  .topo p { font-size: 17px; margin: 0 0 8px; color: #444; max-width: 640px; }
+  .cartoes { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+  .cartao { display: block; background: #fff; border: 1px solid #e3ddd5; border-radius: 12px; padding: 18px; color: inherit; text-decoration: none; }
+  .cartao b { display: block; font-size: 18px; margin-bottom: 6px; }
+  .cartao span { color: #555; font-size: 15px; }
+  .cartao.dest { background: #8a3b12; border-color: #8a3b12; color: #fff; }
+  .cartao.dest span { color: #fbe9de; }
+  .cartao:hover { border-color: #8a3b12; }
+  h2 { font-size: 20px; margin: 34px 0 6px; }
+  .faixa { background: #fff; border: 1px solid #e3ddd5; border-radius: 12px; padding: 18px; }
+  .faixa p { margin: 0 0 8px; }
+  .dados { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; font-size: 15px; }
+  a { color: #8a3b12; }
+  footer { text-align: center; color: #777; font-size: 13px; padding: 20px 16px 40px; }
+  @media (min-width: 700px) {
+    .cartoes { grid-template-columns: 1fr 1fr 1fr; }
+    .dados { grid-template-columns: 1fr 1fr 1fr; }
+    h1 { font-size: 38px; }
+    header { padding: 16px 32px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <b>Casa Farofa</b>
+  <a class="entrar" href="sistema.html">Entrar</a>
+</header>
+
+<main>
+  <section class="topo">
+    <h1>Casa Farofa</h1>
+    <p>Um espaço cultural no Bixiga, em São Paulo: lugar de encontro, de possibilidades e de formação de público.</p>
+  </section>
+
+  <section class="cartoes">
+    <a class="cartao dest" href="agendar.html">
+      <b>Pedir um espaço</b>
+      <span>Veja os horários livres e peça o seu. O pedido só vale depois da confirmação por e-mail da Casa.</span>
+    </a>
+    <a class="cartao" href="https://drive.google.com/file/d/1AlhtKRflAUU_tpTkbYVqPrhbKyM4Jofb/view?usp=sharing" target="_blank" rel="noopener">
+      <b>Conheça os espaços</b>
+      <span>Sala 1, Sala 2, Sala 3, Teatro da Vertigem e Terraço.</span>
+    </a>
+    <a class="cartao" href="https://www.instagram.com/farofasp" target="_blank" rel="noopener">
+      <b>Agenda e novidades</b>
+      <span>A programação da Casa fica no Instagram @farofasp.</span>
+    </a>
+  </section>
+
+  <h2>Informações</h2>
+  <div class="faixa">
+    <div class="dados">
+      <div><b>Funcionamento</b><br>Todos os dias, das 9h às 22h. Som alto só até 21h30.</div>
+      <div><b>Contato</b><br>Tudo é combinado por e-mail:<br><a href="mailto:casafarofa240@gmail.com">casafarofa240@gmail.com</a></div>
+      <div><b>Cancelamento</b><br>Gratuito até 72h antes do horário reservado.</div>
+    </div>
+  </div>
+
+  <h2>Corpo Rastreado</h2>
+  <div class="faixa">
+    <p>A Casa Farofa é parte da Corpo Rastreado, associação cultural de artes cênicas.</p>
+    <p>Produtores e produtoras da Corpo Rastreado pedem espaço pela mesma página de agendamento e acessam o sistema interno pelo botão <b>Entrar</b>.</p>
+  </div>
+</main>
+
+<footer>Casa Farofa · Bixiga, São Paulo</footer>
+</body>
+</html>
