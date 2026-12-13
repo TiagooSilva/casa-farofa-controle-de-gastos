@@ -48,6 +48,16 @@
   .sub { margin-left: 6px; padding-left: 12px; border-left: 3px solid #e3c9b8; }
   .isca { position: absolute; left: -9999px; }
   #carga { position: fixed; inset: 0; background: rgba(255,255,255,.7); display: none; align-items: center; justify-content: center; font-size: 17px; }
+  @media (min-width: 980px) {
+    main { max-width: 1180px; padding: 24px 32px 80px; }
+    #formulario { display: grid; grid-template-columns: 400px 1fr; gap: 32px; align-items: start; }
+    .lado { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+    .passos > h2:first-child { margin-top: 0; }
+    #espacos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    #espacos .esp:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    header { padding: 14px 32px; }
+    #pronto { max-width: 640px; margin: 0 auto; }
+  }
 </style>
 </head>
 <body>
@@ -55,6 +65,7 @@
 <main id="app">
 
 <div id="formulario">
+  <aside class="lado">
   <div class="aviso"><b>Atenção:</b> a agenda da Casa muda a todo minuto. <b>O agendamento só vale depois da confirmação por e-mail da Casa Farofa.</b> Preencher esta página não reserva a sala.</div>
 
   <div class="card">
@@ -77,6 +88,8 @@
     <p class="ajuda" style="margin-bottom:0">Todas as salas têm caixa de som. Cancelamento gratuito até 72h antes. Pagamento via Pix no dia seguinte ao evento.<br><a href="https://drive.google.com/file/d/1AlhtKRflAUU_tpTkbYVqPrhbKyM4Jofb/view?usp=sharing" target="_blank" rel="noopener">Conheça os espaços da Casa Farofa</a></p>
   </div>
 
+  </aside>
+  <div class="passos">
   <h2>1. Quem é você?</h2>
   <div class="quem">
     <button type="button" id="q-produtor" onclick="quem('produtor')">Produtor(a) da Corpo Rastreado</button>
@@ -173,6 +186,7 @@
     </div>
     <div id="erro-envio" class="erro oculto"></div>
     <button type="button" class="pri" id="enviar" onclick="enviar()">Enviar pedido</button>
+  </div>
   </div>
 </div>
 
