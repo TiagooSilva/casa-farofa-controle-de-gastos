@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap');
 /* Tema Casa Farofa — mesma referência visual do site corporastreado.com/casafarofa
    (fundo branco, amarelo vivo, preto, ciano nos destaques, letras condensadas em caixa alta) */
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&family=Barlow+Condensed:wght@500;600&display=swap');
@@ -41,3 +42,18 @@ a:hover { color: #0a7fb8; }
 .voltar { color: #000 !important; }
 
 @media (min-width: 980px) { header { padding: 14px 32px !important; } }
+
+/* ===== Identidade Instagram @farofasp ===== */
+body,input,select,textarea,button{font-family:'Outfit','Barlow',Arial,sans-serif !important}
+h1,h2,h3,.logo,header .logo,header a.logo{font-family:'Outfit',Arial,sans-serif !important;font-weight:800 !important;letter-spacing:-.045em !important;text-transform:none !important;line-height:1.02}
+h1{font-size:clamp(34px,6vw,60px)}
+header .logo,header a.logo{font-size:24px;text-transform:lowercase !important;line-height:.9}
+h2::before{content:'\2726\00a0';font-weight:400}
+header nav a{font-family:'Barlow Condensed',Arial Narrow,sans-serif !important;font-weight:600;letter-spacing:.02em}
+.cartao,.caixa,.aviso,main>section,.passos>section,.lado>*,table,.sala,.esp,.quem button{border-radius:14px !important}
+.cartao,.caixa,.aviso,.lado>*{border:1.5px solid #000 !important;outline:1.5px solid rgba(0,0,0,.55);outline-offset:-9px}
+.caixa{outline-color:rgba(0,0,0,.7)}
+.pri,.sec{border-radius:999px !important;font-weight:700;letter-spacing:-.01em}
+.pri::after,.cartao.dest h3::after,.cartao h3::after{content:' >>>';font-weight:800;letter-spacing:-.12em;margin-left:.3em}
+.cartao h3,.cartao b{font-family:'Outfit',Arial,sans-serif;font-weight:800;letter-spacing:-.03em;text-transform:none}
+footer{font-style:italic}
