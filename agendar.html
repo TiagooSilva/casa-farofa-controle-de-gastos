@@ -131,7 +131,6 @@
       </div>
 
       <label>Quer divulgar na agenda da Casa Farofa no nosso instagram?</label>
-      <p class="ajuda" style="margin:2px 0 6px">Se sim, depois da confirmação você preenche o <a href="https://forms.gle/6nPXZp73PjDXY8Mx8" target="_blank" rel="noopener">formulário de divulgação</a>.</p>
       <div class="opcoes" id="o-divulgar"></div>
     </div>
 
@@ -373,8 +372,7 @@ function enviar() {
   };
   chamar('pub_pedido', d).then(function () {
     $('formulario').className = 'oculto';
-    $('pronto').innerHTML = '<b>Pedido enviado!</b><br>Enviamos uma cópia para ' + esc(d.email) + '. Atenção: o horário <b>ainda não está confirmado</b>. A equipe confere a agenda e responde por e-mail. Para continuar a conversa, responda a esse e-mail.' + (d.divulgar === 'Sim' ? '<br><br>Você pediu para divulgar na agenda. Depois da confirmação, preencha o <a href="'+L+'" target="_blank" rel="noopener">formulário de divulgação</a>.' : '');
-    mostrar('pronto', true); window.scrollTo(0, 0);
+    $('pronto').innerHTML = '<b>Pedido enviado!</b><br>Enviamos uma cópia para ' + esc(d.email) + '. Atenção: o horário <b>ainda não está confirmado</b>. A equipe confere a agenda e responde por e-mail. Para continuar a conversa, responda a esse e-mail.';   mostrar('pronto', true); window.scrollTo(0, 0);
   }).catch(function (e) { $('enviar').disabled = false; $('erro-envio').textContent = e.message; mostrar('erro-envio', true); DISP = {}; if ($('dia').value) carregarDia(); });
 }
 montar();
